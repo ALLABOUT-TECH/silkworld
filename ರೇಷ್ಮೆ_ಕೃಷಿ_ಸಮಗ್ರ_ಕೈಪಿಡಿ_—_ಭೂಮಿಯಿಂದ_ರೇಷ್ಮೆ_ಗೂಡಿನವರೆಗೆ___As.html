@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="kn" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="canopy">
+  <title>ರೇಷ್ಮೆ ಕೃಷಿ ಸಮಗ್ರ ಕೈಪಿಡಿ — ಭೂಮಿಯಿಂದ ರೇಷ್ಮೆ ಗೂಡಿನವರೆಗೆ | Asia &amp; India Sericulture Almanac</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Noto+Sans+Kannada:wght@400;600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Canopy earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Fonts (Non-Latin primary first per design_foundation.md) */
+      --font-headline: 'Noto Sans Kannada', 'Literata', serif;
+      --font-body: 'Noto Sans Kannada', 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans Kannada', monospace;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-sm: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+      /* Shared Semantic & Focus Tokens */
+      --positive: #2d6a42;
+      --positive-container: #d8efe0;
+      --warning: #9a6018;
+      --warning-container: #f5dfb8;
+      --error-container: #f7d9d8;
+      --focus: #366948;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.1rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.2rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header & Unified Language Toggle */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--border-soft);
+    }
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .kicker.is-ascii {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.18;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .hero-lede {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .lang-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .lang-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .lang-panel-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+    }
+    .region-toggle {
+      display: inline-flex;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-xs);
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .region-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+    .region-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .lang-select-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xs);
+    }
+    .field-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .select-control, .input-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      padding-right: var(--space-xl);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .input-control {
+      padding-right: var(--space-md);
+    }
+    .quick-lang-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .lang-pill {
+      border: var(--border-soft);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.78rem;
+      font-weight: 600;
+      min-height: 44px;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+    .lang-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .lang-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .lang-status-note {
+      font-size: 0.78rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Canopy Cards & Pale-Leaf Highlight */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card.is-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft-hover);
+    }
+
+    /* Hero KPI Band */
+    .hero-kpi-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .is-leaf-highlight .kpi-label {
+      color: var(--on-primary-container);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .kpi-caption {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .is-leaf-highlight .kpi-caption {
+      color: var(--on-primary-container);
+      font-weight: 400;
+    }
+
+    /* Navigation Index Strip */
+    .module-index {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .module-index-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .module-nav-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .module-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+    .module-jump-btn:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .num-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-sm);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .module-jump-btn:hover .num-badge {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Section Architecture */
+    .narrative-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--border-soft);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-lede {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface-variant);
+    }
+
+    /* Grids */
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper { container-type: inline-size; }
+    .card-inner {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 480px) {
+      .card-inner.split-2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    }
+
+    /* Typography helpers */
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.28;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+    .card-text {
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 65ch;
+      color: var(--on-surface-variant);
+    }
+    .fact-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .fact-list li {
+      color: var(--on-surface);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .tag-ochre {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .tag-leaf {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Canopy Almanac Phenology Strip */
+    .season-strip {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .season-strip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .season-strip-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .season-cell:hover { transform: translateY(-1px); }
+    .season-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .season-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .season-cell.is-selected {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .day-detail-box {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .day-pill-lg {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      text-align: center;
+      min-width: 88px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      padding: var(--space-sm);
+    }
+    table.almanac-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    table.almanac-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+    }
+    table.almanac-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    table.almanac-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Chart Container */
+    .chart-box {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      min-height: 330px;
+      height: 350px;
+      position: relative;
+    }
+
+    /* SVG Blueprint Box */
+    .blueprint-box {
+      background: var(--background);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      border: var(--border-soft);
+    }
+    .blueprint-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .btn-primary:hover { background: var(--on-primary-container); }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out);
+    }
+    .btn-secondary:hover { background: var(--surface-container-high); }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Planner Tool */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .planner-inputs {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .dual-control {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 100px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .planner-outputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .output-tile {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .output-tile.is-accent {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .output-val {
+      font-family: var(--font-headline);
+      font-size: 1.55rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .output-sub {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+    .output-tile.is-accent .output-sub {
+      color: var(--on-tertiary-container);
+    }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--border-soft);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item.is-done {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .inline-status {
+      font-size: 0.88rem;
+      color: var(--positive);
+      font-weight: 700;
+      margin: 0;
+    }
+
+    /* Filter Chips & Disease Cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .diag-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .diag-badge {
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .diag-badge.is-pest {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .diag-badge.is-disease {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Soil pH Scale */
+    .ph-bar {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .ph-seg {
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .ph-acid { background: var(--warning-container); color: var(--on-tertiary-container); }
+    .ph-ideal { background: var(--primary); color: var(--on-primary); }
+    .ph-alk { background: var(--tertiary-container); color: var(--on-tertiary-container); }
+
+    /* Silk Ratio Stacked Bar */
+    .ratio-bar {
+      display: flex;
+      height: 28px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin: var(--space-sm) 0;
+    }
+    .ratio-seg-1 { width: 42.5%; background: var(--data-1); }
+    .ratio-seg-2 { width: 50%; background: var(--data-2); }
+    .ratio-seg-3 { width: 5.75%; background: var(--data-3); }
+    .ratio-seg-4 { width: 1.75%; background: var(--data-4); }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--border-soft);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.88rem;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .masthead { grid-template-columns: 1fr; }
+      .hero-kpi-grid { grid-template-columns: 1fr 1fr; }
+      .two-col-asymmetric, .two-col-equal, .planner-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-lg); }
+      .hero-kpi-grid { grid-template-columns: 1fr; }
+      .day-detail-box { grid-template-columns: 1fr; }
+      body { padding: var(--space-xs); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- HEADER & UNIFIED ASIAN + INDIAN LANGUAGE TOGGLE -->
+    <header class="masthead">
+      <div>
+        <p class="kicker" id="ui-kicker">ರೇಷ್ಮೆ ಕೃಷಿ ಕ್ಷೇತ್ರ ಕೈಪಿಡಿ · ಭಾರತ ಮತ್ತು ಏಷ್ಯಾ ಸಮಗ್ರ ಮಾಹಿತಿ</p>
+        <h1 class="hero-title" id="ui-hero-title">ಹಿಪ್ಪುನೇರಳೆಯಿಂದ ರೇಷ್ಮೆ ಗೂಡಿನವರೆಗೆ: ಸಮಗ್ರ ರೇಷ್ಮೆ ಕೃಷಿ ಕೈಪಿಡಿ</h1>
+        <p class="hero-lede" id="ui-hero-lede">ಮಣ್ಣಿನ ಆರೋಗ್ಯ ಪರೀಕ್ಷೆ, ಹಿಪ್ಪುನೇರಳೆ ನಾಟಿ, ಸೊಪ್ಪಿನ ಗುಣಮಟ್ಟ ಮತ್ತು ಪ್ರಮಾಣ ಮೌಲ್ಯಮಾಪನ, ನೀರಾವರಿ, ಫರ್ಟಿಗೇಶನ್, ಸೊಪ್ಪು ಕಟಾವು, ಸಾಕಾಣಿಕೆ ಮನೆ ನಿರ್ಮಾಣ, ಮೊಟ್ಟೆ ಬೇಡಿಕೆ, ಚಾಕಿ ಮತ್ತು ಪ್ರೌಢ ಹುಳು ಸಾಕಾಣಿಕೆ, ಗೂಡು ಕಟ್ಟುವಿಕೆ ಹಾಗೂ ಮಾರುಕಟ್ಟೆ ಕುರಿತ ಸಂಪೂರ್ಣ ವೈಜ್ಞಾನಿಕ ಮಾರ್ಗದರ್ಶಿ.</p>
+      </div>
+
+      <section class="lang-panel" aria-label="Language Switcher">
+        <div class="lang-panel-head">
+          <span class="lang-panel-title">
+            <i data-lucide="languages" aria-hidden="true" style="width:18px;height:18px;"></i>
+            <span id="ui-lang-heading">ಭಾಷಾ ಬದಲಾವಣೆ (ಭಾರತೀಯ ಮತ್ತು ಏಷ್ಯನ್)</span>
+          </span>
+          <div class="region-toggle" role="group" aria-label="Language Region Toggle">
+            <button type="button" class="region-btn" id="reg-all" aria-pressed="true" onclick="setRegionFilter('all')">ಎಲ್ಲಾ (35)</button>
+            <button type="button" class="region-btn" id="reg-india" aria-pressed="false" onclick="setRegionFilter('india')">ಭಾರತೀಯ (23)</button>
+            <button type="button" class="region-btn" id="reg-asia" aria-pressed="false" onclick="setRegionFilter('asia')">ಏಷ್ಯನ್ (12)</button>
+          </div>
+        </div>
+
+        <div class="lang-select-row">
+          <label for="lang-select" class="field-label" id="ui-lang-label">ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ / Select Language</label>
+          <select id="lang-select" class="select-control" onchange="setLanguage(this.value)"></select>
+        </div>
+
+        <div class="quick-lang-pills" id="quick-lang-pills"></div>
+        <p class="lang-status-note" id="ui-lang-note">ಪ್ರಸ್ತುತ ಭಾಷೆ: ಕನ್ನಡ (ಪೂರ್ಣ ಮಾಹಿತಿ). ಒಂದೇ ಟಾಗಲ್‌ನಲ್ಲಿ ಎಲ್ಲಾ 22+ ಭಾರತೀಯ ಮತ್ತು 12 ಏಷ್ಯನ್ ಭಾಷೆಗಳು ಲಭ್ಯ.</p>
+      </section>
+    </header>
+
+    <!-- HERO KPI BAND (Single Pale-Leaf Highlight Card per Canopy style) -->
+    <section class="hero-kpi-grid" aria-label="Key Sericulture Metrics">
+      <article class="card is-leaf-highlight">
+        <p class="kpi-label" id="ui-kpi1-label">ಭಾರತೀಯ ರೇಷ್ಮೆ ಆರ್ಥಿಕತೆ (2023–24)</p>
+        <p class="kpi-value" id="ui-kpi1-val"><bdi dir="ltr">76%</bdi> ಹಿಪ್ಪುನೇರಳೆ ಪಾಲು</p>
+        <p class="kpi-caption" id="ui-kpi1-cap">ಒಟ್ಟು 38,913 ಮೆ.ಟನ್ ಕಚ್ಚಾ ರೇಷ್ಮೆಯಲ್ಲಿ 29,892 ಮೆ.ಟನ್ ಹಿಪ್ಪುನೇರಳೆ ರೇಷ್ಮೆ; 94.7 ಲಕ್ಷ ಜನರಿಗೆ ಉದ್ಯೋಗ, ಒಮ್ಮೆ ನಾಟಿ ಮಾಡಿದರೆ 15–20 ವರ್ಷ ನಿರಂತರ ಆದಾಯ.</p>
+      </article>
+
+      <article class="card">
+        <p class="kpi-label" id="ui-kpi2-label">ಆದರ್ಶ ಮಣ್ಣಿನ pH &amp; ಸಾವಯವ</p>
+        <p class="kpi-value"><bdi dir="ltr">6.2 – 6.8 pH</bdi></p>
+        <p class="kpi-caption" id="ui-kpi2-cap">ವರ್ಷಕ್ಕೆ ಪ್ರತಿ ಹೆಕ್ಟೇರ್‌ಗೆ 25 ಮೆ.ಟನ್ ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರ (2 ಕಂತುಗಳಲ್ಲಿ)</p>
+      </article>
+
+      <article class="card">
+        <p class="kpi-label" id="ui-kpi3-label">ಎಲೆ – ಗೂಡು ಪರಿವರ್ತನೆ</p>
+        <p class="kpi-value"><bdi dir="ltr">30 : 1 kg</bdi></p>
+        <p class="kpi-caption" id="ui-kpi3-cap">1 ಕೆ.ಜಿ. ಗೂಡಿಗೆ ~30 ಕೆ.ಜಿ. ಸೊಪ್ಪು; 100 DFLs ಗೆ ~1,500 ಕೆ.ಜಿ. ಸೊಪ್ಪು</p>
+      </article>
+
+      <article class="card">
+        <p class="kpi-label" id="ui-kpi4-label">100 DFLs ಹಾಸಿಗೆ ವಿಸ್ತೀರ್ಣ</p>
+        <p class="kpi-value"><bdi dir="ltr">100 – 120 m²</bdi></p>
+        <p class="kpi-caption" id="ui-kpi4-cap">ಬಿಸಿ-ಒಣ ಪ್ರದೇಶಕ್ಕೆ 1,000 ಚ.ಅಡಿ; ಬಿಸಿ-ಆರ್ದ್ರ ಪ್ರದೇಶಕ್ಕೆ 1,200 ಚ.ಅಡಿ</p>
+      </article>
+    </section>
+
+    <!-- 12-MODULE ALMANAC NAVIGATION INDEX -->
+    <nav class="module-index" aria-label="12 Sericulture Modules">
+      <p class="module-index-title" id="ui-index-title">12 ಹಂತಗಳ ಸಮಗ್ರ ರೇಷ್ಮೆ ಕೃಷಿ ಮಾರ್ಗದರ್ಶಿ (ವಿಭಾಗಕ್ಕೆ ನೇರವಾಗಿ ತೆರಳಲು ಕ್ಲಿಕ್ ಮಾಡಿ)</p>
+      <div class="module-nav-grid" id="module-nav-grid"></div>
+    </nav>
+
+    <!-- SECTION 1: SOIL HEALTH MANAGEMENT -->
+    <section class="narrative-section" id="sec-1">
+      <div class="section-header">
+        <p class="kicker" id="ui-kicker-1">ಹಂತ 01 · ಮಣ್ಣು ಮತ್ತು ಜೈವಿಕ ಪೋಷಣೆ</p>
+        <h2 class="section-title" id="ui-title-1">1. ಹಿಪ್ಪುನೇರಳೆ ತೋಟದ ಮಣ್ಣಿನ ಆರೋಗ್ಯ ನಿರ್ವಹಣೆ</h2>
+        <p class="section-lede" id="ui-lede-1">ಹಿಪ್ಪುನೇರಳೆ ಆಳವಾದ ಬೇರುಗಳನ್ನು ಹೊಂದಿರುವ ಬಹುವಾರ್ಷಿಕ ಬೆಳೆಯಾಗಿದ್ದು, ಉತ್ತಮ ಗಾಳಿ, ನೀರು ಮತ್ತು ಪೋಷಕಾಂಶ ಪೂರೈಕೆಗೆ ಆಳವಾದ ಜೇಡಿ-ಗೋಡು (Clayey loam to Loam) ಮಣ್ಣು ಅತ್ಯುತ್ತಮ.</p>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <article class="card">
+          <h3 class="card-title" id="ui-s1-c1-title">ಮಣ್ಣಿನ pH ಸಮತೋಲನ ಮತ್ತು ಮಾದರಿ ಸಂಗ್ರಹಣೆ</h3>
+          <p class="card-text" id="ui-s1-c1-desc">ತಾಂತ್ರಿಕ ಬುಲೆಟಿನ್ 02 ಪ್ರಕಾರ ಮಣ್ಣು ಪರೀಕ್ಷೆಗೆ 'ಕ್ವಾರ್ಟರಿಂಗ್' (Quartering) ವಿಧಾನದಲ್ಲಿ ಮಣ್ಣಿನ ಮಾದರಿಯನ್ನು ನಾಲ್ಕು ಭಾಗ ಮಾಡಿ ಎದುರು-ಬದುರು ಭಾಗಗಳನ್ನು ತೆಗೆದು ಉಳಿದದ್ದನ್ನು ಪರೀಕ್ಷೆಗೆ ಕಳುಹಿಸಬೇಕು.</p>
+          <div class="ph-bar" aria-label="Soil pH Scale">
+            <div class="ph-seg ph-acid" id="ui-ph-acid">ಆಮ್ಲೀಯ (&lt; 6.0): ಸುಣ್ಣ / ಡೊಲೊಮೈಟ್</div>
+            <div class="ph-seg ph-ideal" id="ui-ph-ideal">ಆದರ್ಶ pH: 6.2 – 6.8</div>
+            <div class="ph-seg ph-alk" id="ui-ph-alk">ಕ್ಷಾರೀಯ (&gt; 7.4): ಜಿಪ್ಸಮ್ / ಗಂಧಕ</div>
+          </div>
+          <ul class="fact-list" id="ui-s1-list1">
+            <li><strong>ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರ (FYM):</strong> ತೋಟದ ಸುಸ್ಥಿರ ನಿರ್ವಹಣೆಗಾಗಿ ವರ್ಷಕ್ಕೆ ಹೆಕ್ಟೇರ್‌ಗೆ 25 ಮೆಟ್ರಿಕ್ ಟನ್ (ಅಥವಾ ಪ್ರತಿ ಎಕರೆಗೆ ವರ್ಷಕ್ಕೆ 2 ಬಾರಿ 4 ಮೆ.ಟನ್) ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರ ಕಡ್ಡಾಯವಾಗಿ ನೀಡಬೇಕು.</li>
+            <li><strong>ಜೈವಿಕ ಗೊಬ್ಬರ ಉಳಿತಾಯ:</strong> <em>Azotobacter</em> ಮತ್ತು <em>VA-mycorrhiza (VAM)</em> ಜೋಡಿ ಲಸಿಕೆಯಿಂದ ಸಾರಜನಕ ಮತ್ತು ರಂಜಕದ ರಸಗೊಬ್ಬರಗಳಲ್ಲಿ ಕನಿಷ್ಠ <strong>50% ಉಳಿತಾಯ</strong> ಸಾಧ್ಯ (CSRTI ಮೈಸೂರು).</li>
+            <li><strong>ಸೊಪ್ಪು-ಕಸದ ಕಾಂಪೋಸ್ಟ್:</strong> ಸಾಕಾಣಿಕೆ ಹಾಸಿಗೆಯ ತ್ಯಾಜ್ಯ (ರೆಂಬೆ, ಒಣ ಎಲೆ, ಹಿಕ್ಕೆ) ಯನ್ನು ಕನಿಷ್ಠ <strong>4 ತಿಂಗಳು</strong> ಕಳಿಸಿ ತೋಟಕ್ಕೆ ಬಳಸುವುದರಿಂದ ಮಣ್ಣಿನ ಫಲವತ್ತತೆ ಹೆಚ್ಚುತ್ತದೆ.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" id="ui-s1-c2-title">ಬೇರು ಕೊಳೆ ರೋಗ (Root Rot) ಮತ್ತು ಸಮಗ್ರ ಮಣ್ಣು ಚಿಕಿತ್ಸೆ</h3>
+          <ul class="fact-list" id="ui-s1-list2">
+            <li><strong>ಬೇಸಿಗೆ ಆಳ ಉಳುಮೆ:</strong> ಕೀಟಗಳ ಮೊಟ್ಟೆ ಮತ್ತು ಕೋಶಗಳನ್ನು ಬಿಸಿಲಿಗೆ ಒಡ್ಡಿ ನಾಶಪಡಿಸಲು ಬೇಸಿಗೆಯಲ್ಲಿ ಆಳವಾಗಿ ಉಳುಮೆ ಮಾಡಬೇಕು.</li>
+            <li><strong>ರೋಗಗ್ರಸ್ತ ಗಿಡಗಳ ನಿರ್ವಹಣೆ:</strong> ಸತ್ತ ಗಿಡಗಳನ್ನು ಬುಡಸಹಿತ ಕಿತ್ತು ಸುಟ್ಟು, ಸುತ್ತಲಿನ ಮಣ್ಣಿಗೆ <strong>0.1% ಕಾರ್ಬೆಂಡಜಿಮ್</strong> ದ್ರಾವಣ ಸುರಿಯಬೇಕು. ಹೊಸ ಸಸಿ ನಾಟಿ ಮಾಡುವ ಮುನ್ನ 0.2% ನವಿನ್ಯಾ ದ್ರಾವಣದಲ್ಲಿ 30 ನಿಮಿಷ ಬೇರು ಅದ್ದಬೇಕು.</li>
+            <li><strong>ಜೈವಿಕ ನಿಯಂತ್ರಣ ಮಿಶ್ರಣ:</strong> <em>Trichoderma viride</em>, <em>Bacillus subtilis</em>, <em>Pseudomonas fluorescens</em> ಮತ್ತು FYM (1:1:1:20 ಅನುಪಾತ) ಯನ್ನು 10–15 ದಿನ ಕಳಿಸಿ ಪ್ರತಿ ಗಿಡಕ್ಕೆ 100 ಗ್ರಾಂ ಹಾಕಬೇಕು; ಜೊತೆಗೆ ವರ್ಷಕ್ಕೆ 2 ಟನ್/ಹೆ. ಎಣ್ಣೆ ಹಿಂಡಿ ಮತ್ತು 10 ಕೆ.ಜಿ./ಹೆ. ಜಿಂಕ್ ಸಲ್ಫೇಟ್ (2 ಕಂತು) ನೀಡಬೇಕು.</li>
+          </ul>
+          <div class="tag-row">
+            <span class="tag-leaf">pH 6.2–6.8</span>
+            <span class="tag-ochre">FYM 25 MT/ha/yr</span>
+            <span class="tag-leaf">Azotobacter + VAM (-50% N/P)</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: MULBERRY PLANTATION -->
+    <section class="narrative-section" id="sec-2">
+      <div class="section-header">
+        <p class="kicker" id="ui-kicker-2">ಹಂತ 02 · ತಳಿ ಆಯ್ಕೆ, ಕಡ್ಡಿ ನಾಟಿ ಮತ್ತು ಕಟಾವು</p>
+        <h2 class="section-title" id="ui-title-2">2. ಹಿಪ್ಪುನೇರಳೆ ತೋಟ ನಾಟಿ ಮತ್ತು ವಿನ್ಯಾಸ ಪದ್ಧತಿಗಳು</h2>
+        <p class="section-lede" id="ui-lede-2">ಸಮತಟ್ಟಾದ ಅಥವಾ ಸ್ವಲ್ಪ ಇಳಿಜಾರು (15° ಒಳಗೆ ಸಮಪಾತಳಿ ಸಾಲು, 15°–30° ಟೆರೇಸ್) ಭೂಮಿಯನ್ನು 30–45 ಸೆಂ.ಮೀ ಆಳಕ್ಕೆ ಉಳುಮೆ ಮಾಡಿ ತೇವಾಂಶ ಮತ್ತು ಯಾಂತ್ರೀಕರಣಕ್ಕೆ ತಕ್ಕಂತೆ ನಾಟಿ ಮಾಡಬೇಕು.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3 class="card-title" id="ui-s2-c1-title">ಪ್ರಮುಖ ತಳಿಗಳು ಮತ್ತು ಕಡ್ಡಿ ಸಿದ್ಧತೆ</h3>
+          <ul class="fact-list" id="ui-s2-list1">
+            <li><strong>ಬಯಲು/ಉಷ್ಣವಲಯದ ತಳಿಗಳು:</strong> V1, S36, S13, S54, S146, S1635, TR10, S1, K2. (V1 ಮತ್ತು S36 ರಿಂದ ವರ್ಷಕ್ಕೆ 5 ಬೆಳೆ ಪಡೆಯಬಹುದು).</li>
+            <li><strong>ಗುಡ್ಡಗಾಡು/ತಂಪು ತಳಿಗಳು:</strong> Kosen, Ichinose, Goshoerami, KNG (ಕಾಶ್ಮೀರ ಮತ್ತು ಹಿಮಾಚಲ ಪ್ರದೇಶ).</li>
+            <li><strong>ನಾಟಿ ಕಡ್ಡಿ ಆಯ್ಕೆ:</strong> 8 ತಿಂಗಳ ಪ್ರಾಯದ ರೆಂಬೆಯಿಂದ <strong>15–20 ಸೆಂ.ಮೀ ಉದ್ದ</strong>, <strong>1–1.5 ಸೆಂ.ಮೀ ದಪ್ಪ</strong> ಮತ್ತು <strong>3–4 ಸಕ್ರಿಯ ಮೊಗ್ಗುಗಳಿರುವ</strong> ಕಡ್ಡಿಗಳನ್ನು 60° ಓರೆಯಾಗಿ (ಮೊಗ್ಗು ಮೇಲ್ಮುಖವಾಗಿ) ನೆಡಬೇಕು.</li>
+            <li><strong>ಬೇರು ಪ್ರಚೋದನೆ:</strong> 40 ಲೀಟರ್ ನೀರಿನಲ್ಲಿ 1 ಕೆ.ಜಿ. <em>Azospirillum</em> ಬೆರೆಸಿ, ಕಡ್ಡಿಗಳ ಕೆಳಭಾಗವನ್ನು 30 ನಿಮಿಷ ಅದ್ದಿ ನಾಟಿ ಮಾಡಿದರೆ ಶೀಘ್ರ ಬೇರು ಬಿಡುತ್ತವೆ.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" id="ui-s2-c2-title">ನಾಟಿ ಅಂತರ ಮತ್ತು ವ್ಯವಸ್ಥೆಗಳು</h3>
+          <div class="table-wrap">
+            <table class="almanac-table">
+              <thead>
+                <tr>
+                  <th id="ui-th-sys">ನಾಟಿ ಪದ್ಧತಿ</th>
+                  <th id="ui-th-spa">ಅಂತರ (Spacing)</th>
+                  <th id="ui-th-ben">ವಿಶೇಷತೆ / ಗಿಡಗಳ ಸಂಖ್ಯೆ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ಜೋಡಿ ಸಾಲು (Paired Row)</strong></td>
+                  <td><bdi dir="ltr">(150 + 90) × 60 cm</bdi></td>
+                  <td>ಹೆಕ್ಟೇರ್‌ಗೆ <strong>13,887 ಗಿಡಗಳು</strong>; ಟ್ರ್ಯಾಕ್ಟರ್/ಟಿಲ್ಲರ್ ಮತ್ತು ಹನಿ ನೀರಾವರಿಗೆ ಅತ್ಯುತ್ತಮ</td>
+                </tr>
+                <tr>
+                  <td><strong>ನೀರಾವರಿ ಸಾಲು (Row)</strong></td>
+                  <td><bdi dir="ltr">60 cm × 23–25 cm</bdi></td>
+                  <td>ಗುಣಮಟ್ಟದ ಸೊಪ್ಪು ಮತ್ತು ಬೋದು-ಹರಿವು ನೀರಾವರಿಗೆ ಸೂಕ್ತ (ಎಲೆ ಬಿಡಿಸುವಿಕೆಗೆ 60×60 cm)</td>
+                </tr>
+                <tr>
+                  <td><strong>ಮಳೆಯಾಶ್ರಿತ ಗುಂಡಿ (Pit)</strong></td>
+                  <td><bdi dir="ltr">90 cm × 90 cm (3'×3')</bdi></td>
+                  <td>ಸಮಬಾಹು ತ್ರಿಕೋನದಲ್ಲಿ 15 cm ಅಂತರದಲ್ಲಿ 3 ಕಡ್ಡಿಗಳು; ಬರ ಸಹಿಷ್ಣುತೆ</td>
+                </tr>
+                <tr>
+                  <td><strong>ಮರದ ಪದ್ಧತಿ (Tree)</strong></td>
+                  <td>ಕಾಂಡ ಎತ್ತರ <bdi dir="ltr">5–6 ft</bdi></td>
+                  <td>4–5 ಇಂಚು ಸುತ್ತಳತೆ; ಕಡಿಮೆ ನೀರಿನಲ್ಲಿ ನಿರಂತರ ಸೊಪ್ಪು ಕೊಯ್ಲು</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" id="ui-s2-c3-title">ಕಟಾವು (Pruning) ಮತ್ತು ರೆಂಬೆ ವಿರಳಗೊಳಿಸುವಿಕೆ</h3>
+          <ul class="fact-list" id="ui-s2-list3">
+            <li><strong>ಬುಡ ಕಟಾವು (Bottom Pruning):</strong> ನಾಟಿ ಮಾಡಿದ 6 ತಿಂಗಳ ನಂತರ ಭೂಮಟ್ಟದಿಂದ <strong>30 ಸೆಂ.ಮೀ (1 ಅಡಿ)</strong> ಎತ್ತರಕ್ಕೆ ಕಟಾವು ಮಾಡಿ ಏಕಕಾಂಡ ಪದ್ಧತಿ ನಿರ್ವಹಣೆ.</li>
+            <li><strong>ನೀರಾವರಿ vs ಮಳೆಯಾಶ್ರಿತ:</strong> ನೀರಾವರಿ ಸಾಲಿನಲ್ಲಿ ಪ್ರತಿ ಸೊಪ್ಪು ಕೊಯ್ಲಿನ ನಂತರ ವರ್ಷಕ್ಕೆ 5 ಬಾರಿ (ನೆಲದಿಂದ 2.5–7.5 ಸೆಂ.ಮೀ), ಮಳೆಯಾಶ್ರಿತದಲ್ಲಿ ಜೂನ್ ಮಾನ್ಸೂನ್‌ನಲ್ಲಿ ವರ್ಷಕ್ಕೆ 1 ಬಾರಿ (8–10 ಸೆಂ.ಮೀ) ಕತ್ತರಿಸಬೇಕು.</li>
+            <li><strong>ವಿರಳಗೊಳಿಸುವಿಕೆ:</strong> ಪ್ರತಿ ಗಿಡಕ್ಕೆ 10–12 ಆರೋಗ್ಯಕರ ರೆಂಬೆಗಳನ್ನು 15–20 ಸೆಂ.ಮೀ ಅಂತರದಲ್ಲಿ ಉಳಿಸಿ ಒಳಮುಖ/ದುರ್ಬಲ ರೆಂಬೆ ತೆಗೆಯುವುದರಿಂದ ಸೂರ್ಯನ ಬೆಳಕು ಮತ್ತು ಗಾಳಿ ಚೆನ್ನಾಗಿ ಸಿಗುತ್ತದೆ.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LEAF QUANTITY AND QUALITY ASSESSMENT -->
+    <section class="narrative-section" id="sec-3">
+      <div class="section-header">
+        <p class="kicker" id="ui-kicker-3">ಹಂತ 03 · ಪೋಷಕಾಂಶ ಮತ್ತು ಎಲೆ ಮೌಲ್ಯಮಾಪನ</p>
+        <h2 class="section-title" id="ui-title-3">3. ಹಿಪ್ಪುನೇರಳೆ ಸೊಪ್ಪಿನ ಗುಣಮಟ್ಟ ಮತ್ತು ಪ್ರಮಾಣ ಮೌಲ್ಯಮಾಪನ</h2>
+        <p class="section-lede" id="ui-lede-3">4 ಮತ್ತು 5ನೇ ಹಂತದ ಹುಳುಗಳಿಗೆ ಹಿಪ್ಪುನೇರಳೆ ಎಲೆಯೇ ಏಕೈಕ ಪೋಷಕಾಂಶ ಮೂಲ. ಕ್ಷೇತ್ರದಲ್ಲಿ ದಪ್ಪ, ಹೊಳಪುಳ್ಳ ಮತ್ತು ಗಾಢ ಹಸಿರು ಬಣ್ಣದ ಎಲೆಗಳು ಉತ್ತಮ ಗುಣಮಟ್ಟದ ಸಂಕೇತ; ಹಳದಿಯಾಗುವುದು ಪೋಷಕಾಂಶ ಅಥವಾ ತೇವಾಂಶದ ಕೊರತೆ ತೋರಿಸುತ್ತದೆ.</p>
+      </div>
+
+      <div class="two-col-equal">
+        <article class="card">
+          <h3 class="card-title" id="ui-s3-c1-title">ಹುಳು ಹಂತಕ್ಕೆ ತಕ್ಕ ಎಲೆ ಗುಣಮಟ್ಟ</h3>
+          <div class="card-wrapper">
+            <div class="card-inner split-2">
+              <div>
+                <span class="tag-leaf">ಚಾಕಿ (I–III ಹಂತ)</span>
+                <ul class="fact-list" style="margin-top: var(--space-sm);">
+                  <li>ತೇವಾಂಶ: <strong>75–80%</strong></li>
+                  <li>ಪ್ರೋಟೀನ್: <strong>~27%</strong> · ಕಾರ್ಬೋಹೈಡ್ರೇಟ್: <strong>~11%</strong></li>
+                  <li>ತುದಿಯ ದೊಡ್ಡ ಹೊಳಪಿನ ಎಲೆಯಿಂದ: I ಹಂತಕ್ಕೆ 1–2ನೇ ಎಲೆ, II ಹಂತಕ್ಕೆ 3–4ನೇ ಎಲೆ, III ಹಂತಕ್ಕೆ 5–6ನೇ ಎಲೆ.</li>
+                </ul>
+              </div>
+              <div>
+                <span class="tag-ochre">ಪ್ರೌಢ (IV–V ಹಂತ)</span>
+                <ul class="fact-list" style="margin-top: var(--space-sm);">
+                  <li>ಕಟಾವು ವಯಸ್ಸು: ಚಿಗುರಿದ <strong>50–60 ದಿನ</strong> (IV ಹಂತಕ್ಕೆ 60–65 ದಿನ, V ಹಂತಕ್ಕೆ 65–70 ದಿನ).</li>
+                  <li>ಕಡಿಮೆ ತೇವಾಂಶ ಮತ್ತು ಅಧಿಕ ಪ್ರೋಟೀನ್.</li>
+                  <li>ರೆಂಬೆ ಕಟಾವು ಮಾಡುವ <strong>7 ದಿನ ಮುಂಚೆ</strong> ತುದಿ ಮೊಗ್ಗು ಚಿವುಟಬೇಕು (Topping). ಹಳದಿ/ಒಣ ಎಲೆ ಕಡ್ಡಾಯವಾಗಿ ತಪ್ಪಿಸಿ.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" id="ui-s3-c2-title">ರೇಷ್ಮೆ ಸಂಶ್ಲೇಷಣೆ ಮತ್ತು ಎಲೆ–ಗೂಡು ಪ್ರಮಾಣ</h3>
+          <p class="card-text"><strong>100 ಘಟಕ ರೇಷ್ಮೆ ಪ್ರೋಟೀನ್</strong> ಉತ್ಪಾದಿಸಲು ಹುಳುಗಳಿಗೆ ಬೇಕಾಗುವ ಎಲೆಯ ಜೈವಿಕ ರಾಸಾಯನಿಕ ಪೋಷಕಾಂಶಗಳು:</p>
+          <div class="ratio-bar" role="img" aria-label="Biochemical requirement for 100 units silk: 170 Protein, 200 Sugar, 23 Fat, 7 Salts">
+            <div class="ratio-seg-1" title="Protein: 170 units"></div>
+            <div class="ratio-seg-2" title="Sugar: 200 units"></div>
+            <div class="ratio-seg-3" title="Fats: 23 units"></div>
+            <div class="ratio-seg-4" title="Salts: 7 units"></div>
+          </div>
+          <div class="tag-row">
+            <span class="tag-leaf">ಪ್ರೋಟೀನ್: 170</span>
+            <span class="tag-ochre">ಸಕ್ಕರೆ: 200</span>
+            <span class="tag-ochre">ಕೊಬ್ಬು: 23</span>
+            <span class="tag-leaf">ಲವಣ: 7</span>
+          </div>
+          <ul class="fact-list" style="margin-top: var(--space-sm);">
+            <li><strong>ಎಲೆ–ಗೂಡು ಅನುಪಾತ (Leaf : Cocoon Ratio):</strong> 1 ಕೆ.ಜಿ. ಗೂಡು ಪಡೆಯಲು ಸುಮಾರು <strong>30 ಕೆ.ಜಿ. ಎಲೆ</strong> ಬೇಕು (30 ಕ್ಕಿಂತ ಕಡಿಮೆ ಇದ್ದರೆ ಉತ್ತಮ ದಕ್ಷತೆ; ರೆಂಬೆ ಸಾಕಾಣಿಕೆಯಲ್ಲಿ ಅನುಪಾತ ಕಡಿಮೆಯಾಗುತ್ತದೆ).</li>
+            <li><strong>ಮೌಲ್ಯಮಾಪನ ಸೂಚಕಗಳು:</strong> 100 ಎಲೆ ತೂಕ (HLW), ಎಲೆ ತೇವಾಂಶ (LMC%), 6 ಗಂಟೆ ತೇವಾಂಶ ಧಾರಣ (LM6%), ಎಲೆ–ರೆಂಬೆ ಅನುಪಾತ (LSR%), ಪ್ರತಿ ಗಿಡದ ಇಳುವರಿ (LYP).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4 & 5: IRRIGATION, FERTIGATION & 66-DAY ALMANAC -->
+    <section class="narrative-section" id="sec-4">
+      <div class="section-header">
+        <p class="kicker" id="ui-kicker-4">ಹಂತ 04 ಮತ್ತು 05 · ನೀರಾವರಿ, ಫರ್ಟಿಗೇಶನ್ ಮತ್ತು ಬೆಳೆ ವೇಳಾಪಟ್ಟಿ</p>
+        <h2 class="section-title" id="ui-title-4">4 &amp; 5. ತೋಟದ ನೀರಾವರಿ, ರಸಗೊಬ್ಬರ (ಫರ್ಟಿಗೇಶನ್) ಮತ್ತು 66-ದಿನಗಳ ಕಾರ್ಯಸೂಚಿ</h2>
+        <p class="section-lede" id="ui-lede-4">ಮಣ್ಣಿನ ತೇವಾಂಶ, ಹನಿ ನೀರಾವರಿ ಮತ್ತು ಕಾಲಕಾಲಕ್ಕೆ ಕಂತುಗಳಲ್ಲಿ ನೀಡುವ ರಸಗೊಬ್ಬರಗಳು ಹಿಪ್ಪುನೇರಳೆ ಎಲೆಯ ಪ್ರೋಟೀನ್ ಮತ್ತು ಇಳುವರಿಯನ್ನು 12% ರಿಂದ 20% ರಷ್ಟು ಹೆಚ್ಚಿಸುತ್ತವೆ.</p>
+      </div>
+
+      <!-- CANOPY INTERACTIVE 66-DAY PHENOLOGY STRIP -->
+      <div class="season-strip" aria-label="66-Day Mulberry Crop Cycle Strip">
+        <div class="season-strip-top">
+          <span class="season-strip-label" id="ui-strip-label">66-ದಿನಗಳ ಪ್ರೌಢ ಹುಳು ತೋಟ ನಿರ್ವಹಣಾ ಚಕ್ರ (ಪ್ರತಿ ದಿನದ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ)</span>
+          <div class="season-cells" id="cycle-cells"></div>
+        </div>
+        <div class="day-detail-box" id="day-detail-box">
+          <div class="day-pill-lg" id="day-pill-lg">ದಿನ 22</div>
+          <div>
+            <strong id="day-action-title" style="display:block;margin-bottom:4px;">ರಸಗೊಬ್ಬರ (AS / SSP / MOP) ಪೂರೈಕೆ</strong>
+            <span id="day-action-desc" style="color:var(--on-surface-variant);">ಪ್ರತಿ ಎಕರೆಗೆ ಪ್ರತಿ ಬೆಳೆಗೆ: ಅಮೋನಿಯಂ ಸಲ್ಫೇಟ್ 140 ಕೆ.ಜಿ., ಸಿಂಗಲ್ ಸೂಪರ್ ಫಾಸ್ಫೇಟ್ 70 ಕೆ.ಜಿ., ಮ್ಯುರೈಟ್ ಆಫ್ ಪೊಟ್ಯಾಷ್ 19 ಕೆ.ಜಿ. ಮಣ್ಣಿನಲ್ಲಿ ಕೊಡಬೇಕು.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <article class="card">
+          <h3 class="card-title" id="ui-s4-c1-title">ವಾರ್ಷಿಕ NPK ಶಿಫಾರಸು (ಕೆ.ಜಿ./ಹೆಕ್ಟೇರ್/ವರ್ಷ)</h3>
+          <div class="chart-box">
+            <canvas id="npkChart" aria-label="NPK Recommendations by Mulberry System"></canvas>
+          </div>
+          <p class="card-text" style="margin-top: var(--space-sm);">ಸಾರಜನಕವನ್ನು <strong>ಅಮೋನಿಯಂ ಸಲ್ಫೇಟ್ (AS)</strong>, ರಂಜಕವನ್ನು <strong>ಸಿಂಗಲ್ ಸೂಪರ್ ಫಾಸ್ಫೇಟ್ (SSP)</strong> ಮತ್ತು ಪೊಟ್ಯಾಷ್ ಅನ್ನು <strong>ಮ್ಯುರೈಟ್ ಆಫ್ ಪೊಟ್ಯಾಷ್ (MOP)</strong> ರೂಪದಲ್ಲಿ ಸಾಲುಗಳಲ್ಲಿ ಹಾಕಿ ಮಣ್ಣು ಮುಚ್ಚಬೇಕು.</p>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" id="ui-s4-c2-title">ನೀರಾವರಿ ಮತ್ತು ಎಲೆ ಸಿಂಪರಣೆ (Foliar Fertigation)</h3>
+          <ul class="fact-list" id="ui-s4-list2">
+            <li><strong>ಮಳೆ ಮತ್ತು ನೀರಾವರಿ ಅಂತರ:</strong> ಆದರ್ಶ ಮಳೆ 1000–1500 ಮಿ.ಮೀ (10 ದಿನಕ್ಕೊಮ್ಮೆ 50 ಮಿ.ಮೀ). ಒಣ ಋತುವಿನಲ್ಲಿ (ಡಿಸೆಂಬರ್–ಏಪ್ರಿಲ್) ಮರಳು ಗೋಡು ಮಣ್ಣಿಗೆ 7 ದಿನಕ್ಕೊಮ್ಮೆ, ಜೇಡಿ ಗೋಡು ಮಣ್ಣಿಗೆ <strong>10–14 ದಿನಕ್ಕೊಮ್ಮೆ</strong> ನೀರು ಹಾಯಿಸಿ; ಬೇಸಿಗೆಯಲ್ಲಿ 50–60% ತೇವಾಂಶ ಕಾಯ್ದುಕೊಳ್ಳಿ.</li>
+            <li><strong>ಹನಿ ನೀರಾವರಿ (Drip - CSRTI):</strong> 90×90 cm ಪದ್ಧತಿಯಲ್ಲಿ 2 ಗಿಡಗಳ ನಡುವೆ ಡ್ರಿಪ್ಪರ್, ಜೋಡಿ ಸಾಲಿನಲ್ಲಿ 2 ಸಾಲುಗಳ ಮಧ್ಯೆ ಲ್ಯಾಟರಲ್ ಹಾಕಿ 4 ಗಿಡಗಳ ನಡುವೆ ಎಮಿಟರ್ ಅಳವಡಿಸಬೇಕು.</li>
+            <li><strong>ಹಸಿರೆಲೆ ಮತ್ತು ಮಲ್ಚಿಂಗ್ (ಮಳೆಯಾಶ್ರಿತ):</strong> ಅಲಸಂದೆ/ಹುರುಳಿ (20 ಕೆ.ಜಿ./ಹೆ.) ಬೆಳೆದು 40–45 ದಿನಕ್ಕೆ ಮಣ್ಣಿಗೆ ಸೇರಿಸಿ ಕಳೆ ಹೊದಿಕೆ ಹಾಕಿದರೆ <strong>10–12% ಅಧಿಕ ಇಳುವರಿ</strong>.</li>
+            <li><strong>ಎಲೆ ಪೋಷಕಾಂಶ ಸಿಂಪರಣೆ:</strong> ಕಟಾವಾದ 20–25 ದಿನಕ್ಕೆ <strong>1% ಜಿಂಕ್ ಸಲ್ಫೇಟ್ (+20% ಇಳುವರಿ)</strong>, <strong>0.5% ಫೆರಸ್ ಸಲ್ಫೇಟ್ (+12–15%)</strong>, ಅಥವಾ 25 &amp; 32ನೇ ದಿನ <strong>0.25% ಸೆರಿಬೂಸ್ಟ್ / ಪೋಷಣ್ (2.5 ಮಿ.ಲೀ/ಲೀ. +20% ಇಳುವರಿ)</strong> ಸಿಂಪಡಿಸಿ.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 6: LEAF HARVEST & PRESERVATION -->
+    <section class="narrative-section" id="sec-6">
+      <div class="section-header">
+        <p class="kicker" id="ui-kicker-6">ಹಂತ 06 · ತಾಜಾತನ ಮತ್ತು ತೇವಾಂಶ ರಕ್ಷಣೆ</p>
+        <h2 class="section-title" id="ui-title-6">6. ಸೊಪ್ಪು ಕಟಾವು, ಸಾಗಾಣಿಕೆ ಮತ್ತು ಸಂರಕ್ಷಣೆ</h2>
+        <p class="section-lede" id="ui-lede-6">ಸೊಪ್ಪು ಕಿತ್ತ ನಂತರವೂ ಉಸಿರಾಟದಿಂದ ನೀರು ಮತ್ತು ಕಾರ್ಬೋಹೈಡ್ರೇಟ್ ನಷ್ಟವಾಗುತ್ತದೆ (ತಂಪು-ಆರ್ದ್ರ ಗಾಳಿಯಲ್ಲೂ ~10% ತೂಕ ಇಳಿಕೆ). ಆದ್ದರಿಂದ ಕಟಾವಿನಿಂದ ತಿನ್ನಿಸುವವರೆಗೂ ತೇವಾಂಶ ಕಾಪಾಡುವುದು ನಿರ್ಣಾಯಕ.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3 class="card-title">1. ತಂಪು ವೇಳೆ ಕಟಾವು</h3>
+          <p class="card-text">ಬಿಸಿಲಿನಲ್ಲಿ ಎಲೆ ಬೇಗ ಬಾಡುವುದರಿಂದ <strong>ಬೆಳಿಗ್ಗೆ ಅಥವಾ ಸಂಜೆ ತಂಪಾದ ವೇಳೆಯಲ್ಲಿ</strong> ಕಟಾವು ಮಾಡಬೇಕು. ಎಲೆ ಬಿಡಿಸುವಿಕೆ ಕಟಾವಿನ 10 ವಾರಗಳ ನಂತರ ಆರಂಭವಾಗಿ 7–8 ವಾರಕ್ಕೊಮ್ಮೆ ನಡೆಯುತ್ತದೆ; ರೆಂಬೆ ಕಟಾವು ತಾಜಾತನವನ್ನು ದೀರ್ಘಕಾಲ ಉಳಿಸುತ್ತದೆ.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">2. ಬಿದಿರು ಬುಟ್ಟಿ ಮತ್ತು ಒದ್ದೆ ಗೋಣಿ</h3>
+          <p class="card-text">ಕಿತ್ತ ಎಲೆಗಳನ್ನು ಅದುಮದೆ ಸಡಿಲವಾಗಿ <strong>ಬಿದಿರು ಬುಟ್ಟಿಗಳಲ್ಲಿ</strong> ತುಂಬಿ, ಸಾಗಾಣಿಕೆ 30 ನಿಮಿಷಕ್ಕಿಂತ ಹೆಚ್ಚಿದ್ದರೆ ಕಡ್ಡಾಯವಾಗಿ <strong>ಒದ್ದೆ ಗೋಣಿ ಬಟ್ಟೆಯಿಂದ</strong> ಮುಚ್ಚಿ ಸಾಗಿಸಬೇಕು.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">3. ರೆಂಬೆಗಳ ಲಂಬ ಸಂಗ್ರಹಣೆ</h3>
+          <p class="card-text">ಸ್ವಚ್ಛ, ಸೋಂಕುರಹಿತ, ಕತ್ತಲೆ ಮತ್ತು ತಂಪು-ಆರ್ದ್ರ ಕೋಣೆಯಲ್ಲಿ ರೆಂಬೆಗಳನ್ನು <strong>ಲಂಬವಾಗಿ (Vertically upright)</strong> ನಿಲ್ಲಿಸಿ ಒದ್ದೆ ಗೋಣಿ ಹೊದಿಸಿ; ಬೇಸಿಗೆಯಲ್ಲಿ ನಿಯಮಿತವಾಗಿ ನೀರು ಸಿಂಪಡಿಸಿ.</p>
+        </article>
+        <article class="card">
+          <h3 class="card-title">4. ಚಾಕಿ ಎಲೆ ಕತ್ತರಿಸುವ ಗಾತ್ರ</h3>
+          <p class="card-text">ಎಲೆ ತೊಟ್ಟುಗಳನ್ನು (Petiole) ಒಟ್ಟಿಗೆ ಜೋಡಿಸಿ ಕತ್ತರಿಸಿ ತೆಗೆದು, ಪಟ್ಟಿಗಳಾಗಿ ಕತ್ತರಿಸಿ: <strong>I ಹಂತ: 0.5–1.5 ಸೆಂ.ಮೀ</strong>, <strong>II ಹಂತ: 2–3 ಸೆಂ.ಮೀ</strong>, <strong>III ಹಂತ: 3–4 ಸೆಂ.ಮೀ</strong>.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 7: REARING HOUSE CONSTRUCTION -->
+    <section class="narrative-section" id="sec-7">
+      <div class="section-header">
+        <p class="kicker" id="ui-kicker-7">ಹಂತ 07 · ವಿಜ್ಞಾನ ಆಧಾರಿತ ವಿನ್ಯಾಸ ಮತ್ತು ಜೈವಿಕ ಸುರಕ್ಷತೆ</p>
+        <h2 class="section-title" id="ui-title-7">7. ರೇಷ್ಮೆ ಹುಳು ಸಾಕಾಣಿಕೆ ಮನೆ ನಿರ್ಮಾಣ (CSR&amp;TI ಮಾದರಿ)</h2>
+        <p class="section-lede" id="ui-lede-7">ಹಿಪ್ಪುನೇರಳೆ ತೋಟದ ಹತ್ತಿರ, ಎತ್ತರದ ನೆರಳಿನ ಸ್ಥಳದಲ್ಲಿ ಮತ್ತು ವಾಸದ ಮನೆಗಳಿಂದ ದೂರದಲ್ಲಿ, ಸೋಂಕುನಿವಾರಕ ಧೂಮೀಕರಣಕ್ಕೆ (Fumigation) ಗಾಳಿಬಂದಿಯಾಗುವಂತೆ ಸಾಕಾಣಿಕೆ ಮನೆಯನ್ನು ನಿರ್ಮಿಸಬೇಕು.</p>
+      </div>
+
+      <div class="two-col-asymmetric">
+        <div class="blueprint-box">
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn-secondary" id="bp-dry" aria-pressed="true" onclick="setClimateBlueprint('dry')">ಬಿಸಿ ಮತ್ತು ಒಣ ಪ್ರದೇಶ (100 m² / 100 DFLs)</button>
+            <button type="button" class="btn-secondary" id="bp-humid" aria-pressed="false" onclick="setClimateBlueprint('humid')">ಬಿಸಿ ಮತ್ತು ಆರ್ದ್ರ ಪ್ರದೇಶ (120 m² / 100 DFLs)</button>
+          </div>
+          <svg class="blueprint-svg" viewBox="0 0 760 410" role="img" aria-label="CSR&TI Model Silkworm Rearing House Floor Plan">
+            <!-- Verandah outer frame -->
+            <rect x="30" y="45" width="700" height="320" rx="10" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="380" y="34" text-anchor="middle" fill="var(--tertiary)" font-size="13" font-weight="700" id="svg-verandah-label">3 ft ಸುತ್ತುವರೆದ ಜಗುಲಿ (Verandah) + 0.35–0.40 m ಇಲಿ ನಿರೋಧಕ ಅಂಚು (Rat-proof Sill)</text>
+
+            <!-- Main Rearing Hall -->
+            <rect x="70" y="80" width="440" height="250" rx="6" fill="var(--background)" stroke="var(--primary)" stroke-width="3"/>
+            <text x="290" y="106" text-anchor="middle" fill="var(--primary)" font-size="15" font-weight="700" id="svg-hall-label">ಪ್ರಧಾನ ಸಾಕಾಣಿಕೆ ಹಾಲ್ (50 × 20 × 10 ft ಮಾದರಿ)</text>
+
+            <!-- Rearing Racks -->
+            <rect x="95" y="128" width="160" height="55" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="175" y="160" text-anchor="middle" fill="var(--on-primary-container)" font-size="12" font-weight="700">ಸಾಕಾಣಿಕೆ ರ್ಯಾಕ್ 1 (1.5 m ಅಗಲ)</text>
+
+            <rect x="95" y="232" width="160" height="55" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="175" y="264" text-anchor="middle" fill="var(--on-primary-container)" font-size="12" font-weight="700">ಸಾಕಾಣಿಕೆ ರ್ಯಾಕ್ 2 (1.5 m ಅಗಲ)</text>
+
+            <rect x="315" y="128" width="165" height="55" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="397" y="160" text-anchor="middle" fill="var(--on-primary-container)" font-size="12" font-weight="700">ಸಾಕಾಣಿಕೆ ರ್ಯಾಕ್ 3 (Shoot / Tray)</text>
+
+            <rect x="315" y="232" width="165" height="55" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+            <text x="397" y="264" text-anchor="middle" fill="var(--on-primary-container)" font-size="12" font-weight="700">ಸಾಕಾಣಿಕೆ ರ್ಯಾಕ್ 4 (6 m ಸಭಾಂಗಣ)</text>
+
+            <!-- Central aisle -->
+            <text x="290" y="211" text-anchor="middle" fill="var(--secondary)" font-size="12" font-weight="600">ಮಧ್ಯದ ಕೆಲಸದ ದಾರಿ (Central Aisle)</text>
+
+            <!-- Leaf Storage Room -->
+            <rect x="510" y="80" width="180" height="150" rx="6" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <text x="600" y="145" text-anchor="middle" fill="var(--on-tertiary-container)" font-size="14" font-weight="700">ಸೊಪ್ಪು / ರೆಂಬೆ</text>
+            <text x="600" y="165" text-anchor="middle" fill="var(--on-tertiary-container)" font-size="14" font-weight="700">ಸಂಗ್ರಹಣಾ ಕೊಠಡಿ</text>
+            <text x="600" y="188" text-anchor="middle" fill="var(--on-tertiary-container)" font-size="11">ತಂಪು &amp; ಆರ್ದ್ರ (ಒದ್ದೆ ಗೋಣಿ)</text>
+
+            <!-- Ante-Chamber (Uzi Trap) -->
+            <rect x="510" y="230" width="180" height="100" rx="6" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="2"/>
+            <text x="600" y="270" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="700">ಮುಂಗೋಣೆ (Ante-chamber)</text>
+            <text x="600" y="290" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11">ಊಜಿ ನೊಣ ತಡೆ + ಪಾದ ತೊಳೆಯುವ ತೊಟ್ಟಿ</text>
+
+            <!-- Windows with Nylon Mesh -->
+            <rect x="130" y="75" width="75" height="10" fill="var(--data-4)"/>
+            <rect x="330" y="75" width="75" height="10" fill="var(--data-4)"/>
+            <rect x="130" y="325" width="75" height="10" fill="var(--data-4)"/>
+            <rect x="330" y="325" width="75" height="10" fill="var(--data-4)"/>
+            <text x="270" y="354" text-anchor="middle" fill="var(--data-4)" font-size="12" font-weight="700">ನೈಲಾನ್ ಜಾಲರಿ ಕಿಟಕಿಗಳು (Nylon Mesh vs Uzi Fly)</text>
+
+            <!-- Soak Pit & Water Channel -->
+            <circle cx="670" cy="378" r="18" fill="var(--data-4)" opacity="0.85"/>
+            <text x="590" y="383" text-anchor="end" fill="var(--on-surface)" font-size="12" font-weight="700">ನೆಲದ ನೀರಿನ ಕಾಲುವೆ ➔ ಇಂಗು ಗುಂಡಿ (Soak Pit)</text>
+
+            <!-- Climate Feature Dynamic Badge -->
+            <rect x="70" y="370" width="320" height="28" rx="6" fill="var(--primary)"/>
+            <text x="230" y="389" text-anchor="middle" fill="var(--on-primary)" font-size="12" font-weight="700" id="svg-climate-badge">ಚಾವಣಿ ಸ್ಪ್ರಿಂಕ್ಲರ್ ಕೂಲಿಂಗ್ · ಹಾಸಿಗೆ: 100 m² (1000 sq.ft)</text>
+          </svg>
+        </div>
+
+        <article class="card">
+          <h3 class="card-title" id="ui-s7-c2-title">ನಿರ್ಮಾಣದ ಅಗತ್ಯ ನಿಯಮಗಳು</h3>
+          <ul class="fact-list" id="ui-s7-list">
+            <li><strong>ನಯವಾದ ಸಿಮೆಂಟ್ ಪ್ಲಾಸ್ಟರಿಂಗ್:</strong> ರೋಗಾಣುಗಳು ಬಿರುಕುಗಳಲ್ಲಿ ಉಳಿಯದಂತೆ ಒಳ ಮತ್ತು ಹೊರ ಗೋಡೆಗಳಿಗೆ ನಯವಾದ ಸಿಮೆಂಟ್ ಗಾರೆ ಮಾಡಬೇಕು; ದುಬಾರಿ ಅಲಂಕಾರ ಅನಗತ್ಯ.</li>
+            <li><strong>ನೆಲ ಮತ್ತು ಸೋಂಕುನಿವಾರಕ ಚರಂಡಿ:</strong> ಸಿಮೆಂಟ್ ಕಾಂಕ್ರೀಟ್ ನೆಲದ ಸುತ್ತ ನೀರಿನ ಕಾಲುವೆ ನಿರ್ಮಿಸಿ, ಸ್ವಚ್ಛತೆ ಮತ್ತು ರಾಸಾಯನಿಕ ನೀರನ್ನು ಹೊರಗಿನ <strong>ಇಂಗು ಗುಂಡಿಗೆ (Soak Pit)</strong> ಹರಿಸಬೇಕು.</li>
+            <li><strong>ಬಾಗಿಲು ಮತ್ತು ಕಿಟಕಿ:</strong> ಬೇವಿನ ಅಥವಾ ಸ್ಥಳೀಯ ಮರದ ಕಿಟಕಿ-ಬಾಗಿಲು; ರೆಂಬೆ ಸಾಗಿಸಲು ಅಗಲವಾದ ಪ್ರವೇಶದ್ವಾರ; ಕಿಟಕಿಗಳಿಗೆ ಕಡ್ಡಾಯ <strong>ನೈಲಾನ್ ಮೆಶ್</strong> ಮತ್ತು ಚಲಿಸುವ ಮೆಟ್ಟಿಲುಗಳು (ಇಲಿ ತಡೆಗೆ).</li>
+            <li><strong>ತಂಪಾಗಿಸುವ ವಿಧಾನ:</strong> ಬಿಸಿ-ಒಣ ಪ್ರದೇಶದಲ್ಲಿ <strong>ಛಾವಣಿ ಮೇಲೆ ಸ್ಪ್ರಿಂಕ್ಲರ್</strong> ಅಳವಡಿಸುವುದು ನಿರ್ವಹಣೆ ರಹಿತ ಹಾಗೂ ಪರಿಣಾಮಕಾರಿ ವಿಧಾನ. ಟೊಳ್ಳು ಇಟ್ಟಿಗೆ, ಜಾಲಿ ಗೋಡೆ ಅಥವಾ ಮಣ್ಣಿನ ಗೋಡೆ-ಹುಲ್ಲಿನ ಛಾವಣಿಯೂ ಒಳಾಂಗಣವನ್ನು ತಂಪಾಗಿಡುತ್ತದೆ.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- EMBEDDED INTERACTIVE PLANNER & CHECKLIST -->
+    <section class="narrative-section" id="sec-planner">
+      <div class="section-header">
+        <p class="kicker" id="ui-kicker-plan">ಸಂವಾದಾತ್ಮಕ ಕ್ಷೇತ್ರ ಯೋಜಕ · ಸ್ವಯಂಚಾಲಿತ ಉಳಿತಾಯ</p>
+        <h2 class="section-title" id="ui-title-plan">ರೇಷ್ಮೆ ಕೃಷಿ ಲೆಕ್ಕಾಚಾರ ಯಂತ್ರ ಮತ್ತು ಸಿದ್ಧತಾ ಪಟ್ಟಿ</h2>
+        <p class="section-lede" id="ui-lede-plan">ನಿಮ್ಮ ತೋಟದ ವಿಸ್ತೀರ್ಣ, ನಾಟಿ ಪದ್ಧತಿ ಮತ್ತು ಮೊಟ್ಟೆ ಗುಂಪುಗಳ (DFLs) ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ — ಬೇಕಾಗುವ ಸೊಪ್ಪು, ಗೊಬ್ಬರ, ಸಾಕಾಣಿಕೆ ವಿಸ್ತೀರ್ಣ, ಚಂದ್ರಿಕೆಗಳು ಮತ್ತು ಸೋಂಕುನಿವಾರಕ ಪ್ರಮಾಣವನ್ನು ತಕ್ಷಣ ಪಡೆಯಿರಿ.</p>
+      </div>
+
+      <div class="planner-grid">
+        <div class="planner-inputs">
+          <div>
+            <label for="calc-unit" class="field-label" id="ui-lbl-unit">ವಿಸ್ತೀರ್ಣದ ಘಟಕ (Area Unit)</label>
+            <select id="calc-unit" class="select-control" onchange="onPlannerChange()">
+              <option value="acre">ಎಕರೆ (Acres)</option>
+              <option value="ha">ಹೆಕ್ಟೇರ್ (Hectares)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="calc-area-num" class="field-label" id="ui-lbl-area">ತೋಟದ ವಿಸ್ತೀರ್ಣ (Garden Area)</label>
+            <div class="dual-control">
+              <input type="range" id="calc-area-slider" min="0.5" max="10" step="0.5" value="1" oninput="onAreaSlider(this.value)">
+              <input type="number" id="calc-area-num" class="input-control" min="0.25" max="50" step="0.25" value="1" oninput="onAreaNumber(this.value)">
+            </div>
+          </div>
+
+          <div>
+            <label for="calc-system" class="field-label" id="ui-lbl-sys">ನಾಟಿ ಮತ್ತು ನೀರಾವರಿ ಪದ್ಧತಿ (System)</label>
+            <select id="calc-system" class="select-control" onchange="onPlannerChange()">
+              <option value="paired">ಜೋಡಿ ಸಾಲು V1/S36 (350:140:140 NPK)</option>
+              <option value="irrigated">ನೀರಾವರಿ ಸಾಲು ಪದ್ಧತಿ (300:120:120 NPK)</option>
+              <option value="alkaline">ಕ್ಷಾರೀಯ ಮಣ್ಣು (350:150:150 NPK)</option>
+              <option value="rainfed">ಮಳೆಯಾಶ್ರಿತ ಗುಂಡಿ (100:50:50 NPK)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="calc-dfl-num" class="field-label" id="ui-lbl-dfl">ಪ್ರತಿ ಬೆಳೆಗೆ ಮೊಟ್ಟೆ ಗುಂಪುಗಳು (DFLs per Crop)</label>
+            <div class="dual-control">
+              <input type="range" id="calc-dfl-slider" min="25" max="1000" step="25" value="100" oninput="onDflSlider(this.value)">
+              <input type="number" id="calc-dfl-num" class="input-control" min="10" max="5000" step="10" value="100" oninput="onDflNumber(this.value)">
+            </div>
+          </div>
+
+          <div>
+            <label for="calc-climate" class="field-label" id="ui-lbl-climate">ಹವಾಮಾನ ವಲಯ (Rearing Climate)</label>
+            <select id="calc-climate" class="select-control" onchange="onPlannerChange()">
+              <option value="dry">ಬಿಸಿ ಮತ್ತು ಒಣ ಪ್ರದೇಶ (100 m² / 100 DFLs)</option>
+              <option value="humid">ಬಿಸಿ ಮತ್ತು ಆರ್ದ್ರ ಪ್ರದೇಶ (120 m² / 100 DFLs)</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="exportPlanCsv()">
+              <i data-lucide="download" aria-hidden="true" style="width:16px;height:16px;"></i>
+              <span id="ui-btn-export">CSV ವರದಿ ಡೌನ್‌ಲೋಡ್</span>
+            </button>
+            <button type="button" class="btn-secondary" id="btn-reset-plan" onclick="resetPlanner(this)">
+              <span id="ui-btn-reset">ಮರುಹೊಂದಿಸಿ</span>
+            </button>
+          </div>
+          <p class="inline-status" id="planner-feedback"></p>
+        </div>
+
+        <div class="planner-outputs" aria-live="polite">
+          <div class="output-tile is-accent">
+            <span class="kpi-label" id="ui-out-leaf-lbl">ಅಂದಾಜು ಸೊಪ್ಪಿನ ಅಗತ್ಯ (30:1 ಆಧಾರ)</span>
+            <span class="output-val" id="out-leaf">1,500 kg</span>
+            <span class="output-sub" id="out-cocoon">ನಿರೀಕ್ಷಿತ ಗೂಡು ಇಳುವರಿ: ~50 kg</span>
+          </div>
+          <div class="output-tile">
+            <span class="kpi-label" id="ui-out-area-lbl">ಸಾಕಾಣಿಕೆ ಹಾಸಿಗೆ ವಿಸ್ತೀರ್ಣ</span>
+            <span class="output-val" id="out-bed">100 m²</span>
+            <span class="output-sub" id="out-bed-sqft">1,000 ಚ.ಅಡಿ (50,000 ಹುಳುಗಳು)</span>
+          </div>
+          <div class="output-tile">
+            <span class="kpi-label" id="ui-out-mount-lbl">ಅಗತ್ಯ ಬಿದಿರು ಚಂದ್ರಿಕೆಗಳು (1.8×1.2 m)</span>
+            <span class="output-val" id="out-mountages">32</span>
+            <span class="output-sub">ಪ್ರತಿ ಚ.ಅಡಿಗೆ 70–80 ಮಾಗಿದ ಹುಳುಗಳು</span>
+          </div>
+          <div class="output-tile">
+            <span class="kpi-label" id="ui-out-plants-lbl">ತೋಟದಲ್ಲಿ ಬೇಕಾಗುವ ಗಿಡಗಳು</span>
+            <span class="output-val" id="out-plants">5,620</span>
+            <span class="output-sub" id="out-fym">ವಾರ್ಷಿಕ FYM: 10.1 MT</span>
+          </div>
+          <div class="output-tile">
+            <span class="kpi-label" id="ui-out-npk-lbl">ವಾರ್ಷಿಕ ರಸಗೊಬ್ಬರ (N : P : K)</span>
+            <span class="output-val" id="out-npk">142 : 57 : 57 kg</span>
+            <span class="output-sub" id="out-fert-forms">AS / SSP / MOP ಕಂತುಗಳಲ್ಲಿ</span>
+          </div>
+          <div class="output-tile">
+            <span class="kpi-label" id="ui-out-dis-lbl">5% ಬ್ಲೀಚಿಂಗ್ ಪೌಡರ್ ದ್ರಾವಣ (200 L)</span>
+            <span class="output-val" id="out-disinfectant">4.0 kg BP + 0.6 kg ಸುಣ್ಣ</span>
+            <span class="output-sub">ಪ್ರತಿ ಲೀ. ಗೆ 20 g ಬ್ಲೀಚಿಂಗ್ + 3 g ಅರಳಿದ ಸುಣ್ಣ</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Persistent Pre-Brushing & Crop Hygiene Checklist -->
+      <article class="card">
+        <div class="btn-row" style="justify-content:space-between;margin-bottom:var(--space-sm);">
+          <h3 class="card-title" style="margin:0;" id="ui-check-title">ಬ್ರಶಿಂಗ್ ಮತ್ತು ಬೆಳೆ ಪೂರ್ವ ಸ್ವಚ್ಛತಾ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ</h3>
+          <span class="tag-leaf" id="check-progress-badge">0 / 6 ಪೂರ್ಣಗೊಂಡಿದೆ</span>
+        </div>
+        <div class="checklist-grid" id="checklist-grid"></div>
+      </article>
+    </section>
+
+    <!-- SECTION 8, 9, 10: EGG INDENT, CHAWKI & LATE-AGE REARING -->
+    <section class="narrative-section" id="sec-8">
+      <div class="section-header">
+        <p class="kicker" id="ui-kicker-8">ಹಂತ 08, 09 ಮತ್ತು 10 · ಮೊಟ್ಟೆ ಕಾವು, ಚಾಕಿ ಮತ್ತು ಪ್ರೌಢ ಸಾಕಾಣಿಕೆ</p>
+        <h2 class="section-title" id="ui-title-8">8–10. ಮೊಟ್ಟೆ ಬೇಡಿಕೆ (ಇಂಡೆಂಟ್), ಬ್ಲ್ಯಾಕ್ ಬಾಕ್ಸಿಂಗ್, ಚಾಕಿ ಮತ್ತು ಪ್ರೌಢ ಹುಳು ಸಾಕಾಣಿಕೆ</h2>
+        <p class="section-lede" id="ui-lede-8">ಲಭ್ಯವಿರುವ ಒಂದು ತಿಂಗಳ ಸೊಪ್ಪಿನ ಪ್ರಮಾಣವನ್ನು ಅಂದಾಜಿಸಿ (100 DFLs ಗೆ ~1,500 ಕೆ.ಜಿ. ಸೊಪ್ಪು) ಮೊಟ್ಟೆ ಬೇಡಿಕೆ (Indent) ಸಲ್ಲಿಸುವುದರಿಂದ ಹಿಡಿದು ಏಕಕಾಲಿಕ ಮೊಟ್ಟೆ ಒಡೆಯುವಿಕೆ ಮತ್ತು ರೆಂಬೆ ಸಾಕಾಣಿಕೆಯವರೆಗಿನ ಹಂತಗಳು.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3 class="card-title" id="ui-s8-c1-title">8. ಮೊಟ್ಟೆ ಬೇಡಿಕೆ (Indent), ಸೋಂಕು ನಿವಾರಣೆ ಮತ್ತು ಬ್ಲ್ಯಾಕ್ ಬಾಕ್ಸಿಂಗ್</h3>
+          <ul class="fact-list" id="ui-s8-list1">
+            <li><strong>ಬ್ರಶಿಂಗ್ ಪೂರ್ವ ಸೋಂಕು ನಿವಾರಣೆ:</strong> 2% ಫಾರ್ಮಲಿನ್ ಅಥವಾ 5% ಬ್ಲೀಚಿಂಗ್ ಪೌಡರ್ ದ್ರಾವಣ (20 ಗ್ರಾಂ BP + 3 ಗ್ರಾಂ ಸುಣ್ಣ / ಲೀ.) ಸಿಂಪಡಿಸಿ; ಬ್ರಶಿಂಗ್‌ಗೆ <strong>2 ದಿನ ಮುಂಚೆ</strong> ಮನೆ ಸುತ್ತ 5% ಬ್ಲೀಚಿಂಗ್ + ಸುಣ್ಣ ಧೂಳೀಕರಿಸಿ.</li>
+            <li><strong>ಬ್ಲ್ಯಾಕ್ ಬಾಕ್ಸಿಂಗ್ (ಏಕಕಾಲಿಕ ಮೊಟ್ಟೆ ಒಡೆಯಲು):</strong> ಬಹುವೋಲ್ಟೈನ್ ತಳಿಗೆ <strong>48 ಗಂಟೆ</strong>, ದ್ವಿತಳಿ (Bivoltine) ಗೆ <strong>72 ಗಂಟೆ</strong>, ನೀಲಿ ಮೊಟ್ಟೆ ಹಂತದಲ್ಲಿ <strong>36 ಗಂಟೆ</strong> ಕತ್ತಲೆಯಲ್ಲಿ ಇಡಬೇಕು.</li>
+            <li><strong>ಬೆಳಕು ಮತ್ತು ಬ್ರಶಿಂಗ್:</strong> ಒಡೆಯುವ ದಿನ ಹರಡಿದ ಬೆಳಕಿಗೆ ಒಡ್ಡಿದ <strong>22 ಗಂಟೆಯೊಳಗೆ</strong> ಮೊಟ್ಟೆ ಒಡೆಯುತ್ತವೆ. ತಕ್ಷಣ 75–80% ತೇವಾಂಶವಿರುವ ಕತ್ತರಿಸಿದ ಚಾಕಿ ಎಲೆ ಹರಡಿ ಬ್ರಶ್ ಮಾಡಿ; ಒಡೆಯದ ಮೊಟ್ಟೆಗಳನ್ನು ಸೂಕ್ಷ್ಮದರ್ಶಕದಲ್ಲಿ ಪರೀಕ್ಷಿಸಿ.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" id="ui-s9-c1-title">9. ಚಾಕಿ ಹುಳು ಸಾಕಾಣಿಕೆ (I–III ಹಂತ &amp; CRC)</h3>
+          <ul class="fact-list" id="ui-s9-list1">
+            <li><strong>ವಾಣಿಜ್ಯ ಚಾಕಿ ಕೇಂದ್ರಗಳು (CRC):</strong> ದ್ವಿತಳಿ ರೇಷ್ಮೆ ಉತ್ತೇಜನಕ್ಕಾಗಿ (CPP/IVLP) CSR&amp;TI ಮೈಸೂರು ಮಾದರಿ CRC ಯು ಪ್ರತಿ ಬೆಳೆಗೆ <strong>5,000 DFLs</strong> (ವರ್ಷಕ್ಕೆ 32 ಬೆಳೆ) ಸಾಮರ್ಥ್ಯ ಹೊಂದಿದೆ.</li>
+            <li><strong>ಚಾಕಿ ತೋಟದ ವೇಳಾಪಟ್ಟಿ:</strong> ಚಾಕಿ ಮೀಸಲು ತೋಟವನ್ನು ಸಾಮಾನ್ಯ ತೋಟಕ್ಕಿಂತ <strong>5 ದಿನ ತಡವಾಗಿ</strong> ಕಟಾವು ಮಾಡಬೇಕು (40 MT FYM/ಹೆ., 236:180:112 NPK).</li>
+            <li><strong>ಕೃಷಿ ವೇಳಾಪಟ್ಟಿ ಸಂಪರ್ಕ:</strong> ತೋಟದ <strong>45ನೇ ದಿನ</strong> ಚಾಕಿ ಕೇಂದ್ರದಲ್ಲಿ ಚಾಕಿ ಕಟ್ಟಿ, <strong>53–54ನೇ ದಿನ</strong> 2ನೇ ಜ್ವರ (Moult) ಕಳೆದ ಹುಳುಗಳನ್ನು ರೈತರ ಸಾಕಾಣಿಕೆ ಮನೆಗೆ ತರಲಾಗುತ್ತದೆ.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" id="ui-s10-c1-title">10. ಪ್ರೌಢ ಹುಳು ಸಾಕಾಣಿಕೆ (IV–V ಹಂತ)</h3>
+          <div class="table-wrap">
+            <table class="almanac-table">
+              <thead>
+                <tr>
+                  <th>ವಿಧಾನ</th>
+                  <th>ವೈಶಿಷ್ಟ್ಯ ಮತ್ತು ಲಾಭ</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ತಟ್ಟೆ ಸಾಕಾಣಿಕೆ (Shelf/Tray)</strong></td>
+                  <td>ಗೋಡೆಗೆ ಸಮಾನಾಂತರವಾಗಿ 2 ಸಾಲುಗಳ ರ್ಯಾಕ್ ಮೇಲೆ ಬಿದಿರು ತಟ್ಟೆಗಳಲ್ಲಿ ಕತ್ತರಿಸಿದ ಎಲೆಗಳನ್ನು ಹಾಕಿ ಸಾಕುವುದು.</td>
+                </tr>
+                <tr>
+                  <td><strong>ರೆಂಬೆ ಸಾಕಾಣಿಕೆ (Shoot)</strong></td>
+                  <td>50–70 ದಿನದ ಪೂರ್ಣ ರೆಂಬೆಗಳನ್ನು (7 ದಿನ ಮುಂಚೆ ತುದಿ ಚಿವುಟಿ) ನೀಡುವುದರಿಂದ ತೇವಾಂಶ ದೀರ್ಘಕಾಲ ಉಳಿದು, ಕೂಲಿ ವೆಚ್ಚ ಮತ್ತು ಎಲೆ–ಗೂಡು ಅನುಪಾತ ಕಡಿಮೆಯಾಗುತ್ತದೆ.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 11: COCOON SPINNING, MOUNTING & MARKETING -->
+    <section class="narrative-section" id="sec-11">
+      <div class="section-header">
+        <p class="kicker" id="ui-kicker-11">ಹಂತ 11 · ಮೌಂಟಿಂಗ್, ತಳಿ ಶ್ರೇಷ್ಠತೆ ಮತ್ತು ಮಾರುಕಟ್ಟೆ</p>
+        <h2 class="section-title" id="ui-title-11">11. ರೇಷ್ಮೆ ಗೂಡು ಕಟ್ಟುವಿಕೆ (ಮೌಂಟಿಂಗ್) ಮತ್ತು ಮಾರುಕಟ್ಟೆ</h2>
+        <p class="section-lede" id="ui-lede-11">ಹಣ್ಣಾದ ಹುಳುಗಳನ್ನು ಸರಿಯಾದ ಸಾಂದ್ರತೆ ಮತ್ತು ಕೋನದಲ್ಲಿ ಚಂದ್ರಿಕೆಗಳಿಗೆ ಬಿಡುವುದರಿಂದ ಮೂತ್ರದ ಕಲೆಗಳಿಲ್ಲದ ಶ್ರೇಷ್ಠ ದರ್ಜೆಯ ಗೂಡುಗಳು ದೊರೆಯುತ್ತವೆ.</p>
+      </div>
+
+      <div class="two-col-equal">
+        <article class="card">
+          <h3 class="card-title" id="ui-s11-c1-title">ಚಂದ್ರಿಕೆ ಮೌಂಟಿಂಗ್ ತಾಂತ್ರಿಕತೆ</h3>
+          <ul class="fact-list">
+            <li><strong>ಬಿದಿರು ಚಂದ್ರಿಕೆ ಅಳತೆ:</strong> ಸಾಮಾನ್ಯವಾಗಿ <strong>1.8 ಮೀ × 1.2 ಮೀ</strong>, ಸುರುಳಿಗಳ ನಡುವೆ <strong>5–6 ಸೆಂ.ಮೀ ಅಂತರ</strong>.</li>
+            <li><strong>ಸಾಂದ್ರತೆ:</strong> ಪ್ರತಿ ಚದರ ಅಡಿಗೆ <strong>70–80 ಮಾಗಿದ ಹುಳುಗಳನ್ನು</strong> ಮಾತ್ರ ಬಿಡಬೇಕು; ಇದರಿಂದ ಗಾಳಿಯ ಸಂಚಾರ ಹೆಚ್ಚಾಗಿ ಆರ್ದ್ರತೆ ಕಡಿಮೆಯಾಗುತ್ತದೆ.</li>
+            <li><strong>45° ಕೋನ ಜೋಡಣೆ:</strong> ಎರಡು ಚಂದ್ರಿಕೆಗಳನ್ನು ಕೆಳಮುಖವಾಗಿ ಸುಮಾರು <strong>45° ಕೋನದಲ್ಲಿ</strong> ಜೋಡಿಸಿ ಇಡುವುದರಿಂದ ಹುಳುಗಳ ಮೂತ್ರದಿಂದ ಗೂಡು ಹಾಳಾಗುವುದು (Urinated/stained cocoons) ತಪ್ಪುತ್ತದೆ.</li>
+            <li><strong>ಹೈಬ್ರಿಡ್ ಶಕ್ತಿ (Heterosis):</strong> SLD1×SLD6, SLD4×SLD8, SLD1×SLD8 ನಂತಹ ದ್ವಿತಳಿ ಸಂಕರಣಗಳು 10,000 ಹುಳುಗಳ ಇಳುವರಿಯಲ್ಲಿ +21.6% ರಿಂದ +32.7%, ಗೂಡಿನ ತೂಕದಲ್ಲಿ +16.4% ರಿಂದ +28.5% ಮತ್ತು ಚಿಪ್ಪಿನ ತೂಕದಲ್ಲಿ +18.7% ರಿಂದ +33.2% ಹೆಚ್ಚಳ ತೋರಿಸಿವೆ.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 class="card-title" id="ui-s11-c2-title">ರೇಷ್ಮೆ ಗೂಡು ಮಾರುಕಟ್ಟೆ ಮತ್ತು ಆರ್ಥಿಕತೆ</h3>
+          <ul class="fact-list">
+            <li><strong>ನಿರಂತರ ಆದಾಯ:</strong> ಒಮ್ಮೆ ನೆಟ್ಟ ಹಿಪ್ಪುನೇರಳೆ ತೋಟ 15–20 ವರ್ಷ ಇಳುವರಿ ನೀಡುತ್ತದೆ; ವರ್ಷಕ್ಕೆ 5–6 ರಿಂದ 9–10 ಬೆಳೆಗಳನ್ನು ತೆಗೆದು ವರ್ಷವಿಡೀ ದುಡಿಯುವ ಬಂಡವಾಳ ಪಡೆಯಬಹುದು (ಮಹಿಳೆಯರು ಮತ್ತು ಸಣ್ಣ ರೈತರಿಗೆ ಅತ್ಯಂತ ಸೂಕ್ತ).</li>
+            <li><strong>ಸಾಂಪ್ರದಾಯಿಕ ಮಾರುಕಟ್ಟೆಗಳಿಂದ e-NAM ವರೆಗೆ:</strong> ಕರ್ನಾಟಕದ <strong>ರಾಮನಗರ</strong> ದೇಶದ ಪ್ರಮುಖ ಗೂಡು ಮಾರುಕಟ್ಟೆಯಾಗಿದ್ದರೆ, ಮಹಾರಾಷ್ಟ್ರದ <strong>ಬಾರಾಮತಿ APMC</strong> ನಂತಹ ಕೇಂದ್ರಗಳಲ್ಲಿ <strong>e-NAM ಆನ್‌ಲೈನ್ ರೇಷ್ಮೆ ಗೂಡು ಹರಾಜು</strong> ರೈತರಿಗೆ ಪಾರದರ್ಶಕ ಬೆಲೆ ಒದಗಿಸುತ್ತಿದೆ.</li>
+            <li><strong>ಶೂನ್ಯ-ತ್ಯಾಜ್ಯ ವೃತ್ತಾಕಾರದ ಆರ್ಥಿಕತೆ:</strong> ಹಸಿರು ಗೊಬ್ಬರ, ಸಾಕಾಣಿಕೆ ತ್ಯಾಜ್ಯದ ಕಾಂಪೋಸ್ಟಿಂಗ್ ಮತ್ತು ರೇಷ್ಮೆ ನೂಲು/ತ್ಯಾಜ್ಯ ಮರುಬಳಕೆ ಪರಿಸರ ಸ್ನೇಹಿ ಮೌಲ್ಯ ಸರಪಳಿಯನ್ನು ಬಲಪಡಿಸುತ್ತವೆ.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 12: ENVIRONMENT, HYGIENE & IPM DIAGNOSTIC EXPLORER -->
+    <section class="narrative-section" id="sec-12">
+      <div class="section-header">
+        <p class="kicker" id="ui-kicker-12">ಹಂತ 12 · ಪರಿಸರ ನಿಯಂತ್ರಣ ಮತ್ತು ರೋಗ–ಕೀಟ ರಕ್ಷಣೆ</p>
+        <h2 class="section-title" id="ui-title-12">12. ಸಾಕಾಣಿಕೆ ಪರಿಸರ ನಿರ್ವಹಣೆ ಹಾಗೂ ಸಮಗ್ರ ಕೀಟ–ರೋಗ ತಡೆ</h2>
+        <p class="section-lede" id="ui-lede-12">ಹುಳುಗಳ ಉಸಿರಾಟ ಮತ್ತು ವಿಸರ್ಜನೆಯಿಂದ ಉಂಟಾಗುವ ಅಮೋನಿಯಾ, CO₂ ಹೊರಹಾಕಲು ಅಡ್ಡ ಗಾಳಿಯಾಡುವಿಕೆ (Cross-ventilation) ಮತ್ತು ತೋಟದಿಂದ ಸಾಕಾಣಿಕೆ ಮನೆಗೆ ರೋಗ ಹರಡದಂತೆ ಕೀಟ ನಿಯಂತ್ರಣ ಅತ್ಯವಶ್ಯಕ.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Disease and Pest Filter">
+        <button type="button" class="btn-secondary" id="flt-all" aria-pressed="true" onclick="filterDiagnostics('all')">ಎಲ್ಲಾ (10)</button>
+        <button type="button" class="btn-secondary" id="flt-disease" aria-pressed="false" onclick="filterDiagnostics('disease')">ರೇಷ್ಮೆ ಹುಳು ರೋಗಗಳು (4)</button>
+        <button type="button" class="btn-secondary" id="flt-pest" aria-pressed="false" onclick="filterDiagnostics('pest')">ಹಿಪ್ಪುನೇರಳೆ ಕೀಟ ಮತ್ತು ರೋಗ (6)</button>
+      </div>
+
+      <div class="card-grid" id="diagnostics-grid"></div>
+    </section>
+
+    <!-- SOURCES ATTRIBUTION FOOTER -->
+    <footer class="sources-footer">
+      <strong id="ui-sources-title">ಮೂಲ ಆಧಾರಗಳು (Sources &amp; Technical References):</strong>
+      <p id="ui-sources-body" style="margin: var(--space-xs) 0 0 0;">CSRTI Mysuru (Commercial Chawki Rearing, Mulberry Cultivation, Sericulture Technologies, Design of Silkworm Rearing House) · CSR&amp;TI Berhampore (Technology Descriptor) · Central Silk Board (Intensive Bivoltine Package, PM Book 4) · Technical Bulletin No. 02 (Soil Health &amp; Fertility Management) · eGyanKosh (Unit 1 &amp; Unit 3) · Intermediate Vocational Course (Paper I–III) · Silkworm Seed Technological Laboratory (SSTL) · F to F2 Kannada Mulberry Schedule · UN ESCAP (ST_ESCAP_888) · International Journal of Advanced Biochemistry Research (Diseases &amp; Organic Sericulture) · Coonoor Heterosis Study · Mandya Cocoon Economics &amp; Agrowon e-NAM Baramati Report.</p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ============================================================
+       1. DATA: 35-LANGUAGE CATALOG (ALL INDIAN + ASIAN LANGUAGES)
+       ============================================================ */
+    var LANGUAGES = [
+      { code: `kn`, region: `india`, dir: `ltr`, native: `ಕನ್ನಡ`, en: `Kannada` },
+      { code: `en`, region: `india`, dir: `ltr`, native: `English (India/Global)`, en: `English` },
+      { code: `hi`, region: `india`, dir: `ltr`, native: `हिन्दी`, en: `Hindi` },
+      { code: `te`, region: `india`, dir: `ltr`, native: `తెలుగు`, en: `Telugu` },
+      { code: `ta`, region: `india`, dir: `ltr`, native: `தமிழ்`, en: `Tamil` },
+      { code: `ml`, region: `india`, dir: `ltr`, native: `മലയാളം`, en: `Malayalam` },
+      { code: `mr`, region: `india`, dir: `ltr`, native: `मराठी`, en: `Marathi` },
+      { code: `bn`, region: `india`, dir: `ltr`, native: `বাংলা`, en: `Bengali` },
+      { code: `gu`, region: `india`, dir: `ltr`, native: `ગુજરાતી`, en: `Gujarati` },
+      { code: `pa`, region: `india`, dir: `ltr`, native: `ਪੰਜਾਬੀ`, en: `Punjabi` },
+      { code: `or`, region: `india`, dir: `ltr`, native: `ଓଡ଼ିଆ`, en: `Odia` },
+      { code: `as`, region: `india`, dir: `ltr`, native: `অসমীয়া`, en: `Assamese` },
+      { code: `ur`, region: `india`, dir: `rtl`, native: `اردو`, en: `Urdu` },
+      { code: `sa`, region: `india`, dir: `ltr`, native: `संस्कृतम्`, en: `Sanskrit` },
+      { code: `kok`, region: `india`, dir: `ltr`, native: `कोंकणी`, en: `Konkani` },
+      { code: `mni`, region: `india`, dir: `ltr`, native: `মৈতৈলোন্`, en: `Manipuri` },
+      { code: `ne`, region: `india`, dir: `ltr`, native: `नेपाली`, en: `Nepali` },
+      { code: `mai`, region: `india`, dir: `ltr`, native: `मैथिली`, en: `Maithili` },
+      { code: `doi`, region: `india`, dir: `ltr`, native: `डोगरी`, en: `Dogri` },
+      { code: `ks`, region: `india`, dir: `rtl`, native: `کٲشُر`, en: `Kashmiri` },
+      { code: `sd`, region: `india`, dir: `rtl`, native: `سنڌي`, en: `Sindhi` },
+      { code: `sat`, region: `india`, dir: `ltr`, native: `ᱥᱟᱱᱛᱟᱲᱤ`, en: `Santali` },
+      { code: `brx`, region: `india`, dir: `ltr`, native: `बर'`, en: `Bodo` },
+      { code: `ja`, region: `asia`, dir: `ltr`, native: `日本語`, en: `Japanese` },
+      { code: `zh`, region: `asia`, dir: `ltr`, native: `中文 (简体)`, en: `Chinese` },
+      { code: `ko`, region: `asia`, dir: `ltr`, native: `한국어`, en: `Korean` },
+      { code: `vi`, region: `asia`, dir: `ltr`, native: `Tiếng Việt`, en: `Vietnamese` },
+      { code: `th`, region: `asia`, dir: `ltr`, native: `ภาษาไทย`, en: `Thai` },
+      { code: `id`, region: `asia`, dir: `ltr`, native: `Bahasa Indonesia`, en: `Indonesian` },
+      { code: `si`, region: `asia`, dir: `ltr`, native: `සිංහල`, en: `Sinhala` },
+      { code: `my`, region: `asia`, dir: `ltr`, native: `မြန်မာ`, en: `Burmese` },
+      { code: `km`, region: `asia`, dir: `ltr`, native: `ភាសាខ្មែរ`, en: `Khmer` },
+      { code: `uz`, region: `asia`, dir: `ltr`, native: `Oʻzbekcha`, en: `Uzbek` },
+      { code: `fa`, region: `asia`, dir: `rtl`, native: `فارسی`, en: `Persian` },
+      { code: `ms`, region: `asia`, dir: `ltr`, native: `Bahasa Melayu`, en: `Malay` }
+    ];
+
+    var QUICK_LANGS = [`kn`, `en`, `hi`, `te`, `ta`, `mr`, `bn`, `ja`, `zh`, `ko`, `vi`, `th`];
+
+    /* Localized core UI + all 12 sericulture topic titles across ALL 35 languages */
+    var I18N = {
+      kn: {
+        kicker: `ರೇಷ್ಮೆ ಕೃಷಿ ಕ್ಷೇತ್ರ ಕೈಪಿಡಿ · ಭಾರತ ಮತ್ತು ಏಷ್ಯಾ ಸಮಗ್ರ ಮಾಹಿತಿ`,
+        heroTitle: `ಹಿಪ್ಪುನೇರಳೆಯಿಂದ ರೇಷ್ಮೆ ಗೂಡಿನವರೆಗೆ: ಸಮಗ್ರ ರೇಷ್ಮೆ ಕೃಷಿ ಕೈಪಿಡಿ`,
+        heroLede: `ಮಣ್ಣಿನ ಆರೋಗ್ಯ ಪರೀಕ್ಷೆ, ಹಿಪ್ಪುನೇರಳೆ ನಾಟಿ, ಸೊಪ್ಪಿನ ಗುಣಮಟ್ಟ ಮತ್ತು ಪ್ರಮಾಣ ಮೌಲ್ಯಮಾಪನ, ನೀರಾವರಿ, ಫರ್ಟಿಗೇಶನ್, ಸೊಪ್ಪು ಕಟಾವು, ಸಾಕಾಣಿಕೆ ಮನೆ ನಿರ್ಮಾಣ, ಮೊಟ್ಟೆ ಬೇಡಿಕೆ, ಚಾಕಿ ಮತ್ತು ಪ್ರೌಢ ಹುಳು ಸಾಕಾಣಿಕೆ, ಗೂಡು ಕಟ್ಟುವಿಕೆ ಹಾಗೂ ಮಾರುಕಟ್ಟೆ ಕುರಿತ ಸಂಪೂರ್ಣ ವೈಜ್ಞಾನಿಕ ಮಾರ್ಗದರ್ಶಿ.`,
+        langHeading: `ಭಾಷಾ ಬದಲಾವಣೆ (ಭಾರತೀಯ ಮತ್ತು ಏಷ್ಯನ್)`,
+        langLabel: `ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ / Select Language`,
+        regAll: `ಎಲ್ಲಾ (35)`,
+        regIndia: `ಭಾರತೀಯ (23)`,
+        regAsia: `ಏಷ್ಯನ್ (12)`,
+        indexTitle: `12 ಹಂತಗಳ ಸಮಗ್ರ ರೇಷ್ಮೆ ಕೃಷಿ ಮಾರ್ಗದರ್ಶಿ (ವಿಭಾಗಕ್ಕೆ ನೇರವಾಗಿ ತೆರಳಲು ಕ್ಲಿಕ್ ಮಾಡಿ)`,
+        kpi1Label: `ಭಾರತೀಯ ರೇಷ್ಮೆ ಆರ್ಥಿಕತೆ (2023–24)`,
+        kpi1Val: `76% ಹಿಪ್ಪುನೇರಳೆ ಪಾಲು`,
+        kpi1Cap: `ಒಟ್ಟು 38,913 ಮೆ.ಟನ್ ಕಚ್ಚಾ ರೇಷ್ಮೆಯಲ್ಲಿ 29,892 ಮೆ.ಟನ್ ಹಿಪ್ಪುನೇರಳೆ ರೇಷ್ಮೆ; 94.7 ಲಕ್ಷ ಜನರಿಗೆ ಉದ್ಯೋಗ, ಒಮ್ಮೆ ನಾಟಿ ಮಾಡಿದರೆ 15–20 ವರ್ಷ ನಿರಂತರ ಆದಾಯ.`,
+        kpi2Label: `ಆದರ್ಶ ಮಣ್ಣಿನ pH & ಸಾವಯವ`,
+        kpi2Cap: `ವರ್ಷಕ್ಕೆ ಪ್ರತಿ ಹೆಕ್ಟೇರ್‌ಗೆ 25 ಮೆ.ಟನ್ ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರ (2 ಕಂತುಗಳಲ್ಲಿ)`,
+        kpi3Label: `ಎಲೆ – ಗೂಡು ಪರಿವರ್ತನೆ`,
+        kpi3Cap: `1 ಕೆ.ಜಿ. ಗೂಡಿಗೆ ~30 ಕೆ.ಜಿ. ಸೊಪ್ಪು; 100 DFLs ಗೆ ~1,500 ಕೆ.ಜಿ. ಸೊಪ್ಪು`,
+        kpi4Label: `100 DFLs ಹಾಸಿಗೆ ವಿಸ್ತೀರ್ಣ`,
+        kpi4Cap: `ಬಿಸಿ-ಒಣ ಪ್ರದೇಶಕ್ಕೆ 1,000 ಚ.ಅಡಿ; ಬಿಸಿ-ಆರ್ದ್ರ ಪ್ರದೇಶಕ್ಕೆ 1,200 ಚ.ಅಡಿ`,
+        t1: `1. ಮಣ್ಣಿನ ಆರೋಗ್ಯ ನಿರ್ವಹಣೆ`,
+        t2: `2. ಹಿಪ್ಪುನೇರಳೆ ತೋಟ ನಾಟಿ`,
+        t3: `3. ಸೊಪ್ಪಿನ ಗುಣಮಟ್ಟ ಮತ್ತು ಪ್ರಮಾಣ`,
+        t4: `4 & 5. ನೀರಾವರಿ ಮತ್ತು ಫರ್ಟಿಗೇಶನ್`,
+        t6: `6. ಸೊಪ್ಪು ಕಟಾವು ಮತ್ತು ಸಂರಕ್ಷಣೆ`,
+        t7: `7. ಸಾಕಾಣಿಕೆ ಮನೆ ನಿರ್ಮಾಣ`,
+        t8: `8–10. ಮೊಟ್ಟೆ ಬೇಡಿಕೆ, ಚಾಕಿ ಮತ್ತು ಪ್ರೌಢ ಸಾಕಾಣಿಕೆ`,
+        t11: `11. ಗೂಡು ಕಟ್ಟುವಿಕೆ ಮತ್ತು ಮಾರುಕಟ್ಟೆ`,
+        t12: `12. ಪರಿಸರ ಮತ್ತು ಕೀಟ–ರೋಗ ನಿರ್ವಹಣೆ`,
+        planTitle: `ರೇಷ್ಮೆ ಕೃಷಿ ಲೆಕ್ಕಾಚಾರ ಯಂತ್ರ ಮತ್ತು ಸಿದ್ಧತಾ ಪಟ್ಟಿ`,
+        mods: [
+          `ಮಣ್ಣಿನ ಆರೋಗ್ಯ`, `ಹಿಪ್ಪುನೇರಳೆ ನಾಟಿ`, `ಸೊಪ್ಪಿನ ಗುಣಮಟ್ಟ/ಪ್ರಮಾಣ`, `ನೀರಾವರಿ`,
+          `ಫರ್ಟಿಗೇಶನ್`, `ಸೊಪ್ಪು ಕಟಾವು`, `ಸಾಕಾಣಿಕೆ ಮನೆ`, `ಮೊಟ್ಟೆ ಬೇಡಿಕೆ`,
+          `ಚಾಕಿ ಹುಳು ಸಾಕಾಣಿಕೆ`, `ಪ್ರೌಢ ಹುಳು ಸಾಕಾಣಿಕೆ`, `ಗೂಡು ಮತ್ತು ಮಾರುಕಟ್ಟೆ`, `ಪರಿಸರ ಮತ್ತು IPM`
+        ],
+        btnExport: `CSV ವರದಿ ಡೌನ್‌ಲೋಡ್`,
+        btnReset: `ಮರುಹೊಂದಿಸಿ`,
+        btnResetConfirm: `ಖಚಿತಪಡಿಸಲು ಮತ್ತೆ ಒತ್ತಿರಿ`,
+        checkTitle: `ಬ್ರಶಿಂಗ್ ಮತ್ತು ಬೆಳೆ ಪೂರ್ವ ಸ್ವಚ್ಛತಾ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ`,
+        lblUnit: `ವಿಸ್ತೀರ್ಣದ ಘಟಕ (Area Unit)`,
+        lblArea: `ತೋಟದ ವಿಸ್ತೀರ್ಣ (Garden Area)`,
+        lblSys: `ನಾಟಿ ಮತ್ತು ನೀರಾವರಿ ಪದ್ಧತಿ (System)`,
+        lblDfl: `ಪ್ರತಿ ಬೆಳೆಗೆ ಮೊಟ್ಟೆ ಗುಂಪುಗಳು (DFLs per Crop)`,
+        lblClimate: `ಹವಾಮಾನ ವಲಯ (Rearing Climate)`,
+        outLeaf: `ಅಂದಾಜು ಸೊಪ್ಪಿನ ಅಗತ್ಯ (30:1 ಆಧಾರ)`,
+        outArea: `ಸಾಕಾಣಿಕೆ ಹಾಸಿಗೆ ವಿಸ್ತೀರ್ಣ`,
+        outMount: `ಅಗತ್ಯ ಬಿದಿರು ಚಂದ್ರಿಕೆಗಳು (1.8×1.2 m)`,
+        outPlants: `ತೋಟದಲ್ಲಿ ಬೇಕಾಗುವ ಗಿಡಗಳು`,
+        outNpk: `ವಾರ್ಷಿಕ ರಸಗೊಬ್ಬರ (N : P : K)`,
+        outDis: `5% ಬ್ಲೀಚಿಂಗ್ ಪೌಡರ್ ದ್ರಾವಣ (200 L)`,
+        langNote: `ಪ್ರಸ್ತುತ ಭಾಷೆ: ಕನ್ನಡ (ಪೂರ್ಣ ಮಾಹಿತಿ). ಒಂದೇ ಟಾಗಲ್‌ನಲ್ಲಿ ಎಲ್ಲಾ 22+ ಭಾರತೀಯ ಮತ್ತು 12 ಏಷ್ಯನ್ ಭಾಷೆಗಳು ಲಭ್ಯ.`
+      },
+      en: {
+        kicker: `Sericulture Field Almanac · Pan-India & Pan-Asia Technical Reference`,
+        heroTitle: `From Mulberry Soil to Silk Cocoon: Complete Sericulture Guide`,
+        heroLede: `End-to-end scientific handbook covering mulberry soil health, plantation geometry, leaf quantity & quality assessment, irrigation, fertigation, leaf preservation, rearing house architecture, egg indent, chawki & late-age rearing, cocoon mounting, marketing, and environment IPM.`,
+        langHeading: `Language Toggle (Indian & Asian)`,
+        langLabel: `Select Language`,
+        regAll: `All (35)`,
+        regIndia: `Indian (23)`,
+        regAsia: `Asian (12)`,
+        indexTitle: `12-Stage Sericulture Almanac (Click any stage to jump)`,
+        kpi1Label: `Indian Silk Economy (2023–24)`,
+        kpi1Val: `76% Mulberry Share`,
+        kpi1Cap: `29,892 MT mulberry out of 38,913 MT raw silk; supports 9.47M livelihoods with 5–10 crops/year over 15–20 years.`,
+        kpi2Label: `Ideal Soil pH & Organic Matter`,
+        kpi2Cap: `25 MT FYM per hectare/year in two split doses`,
+        kpi3Label: `Leaf-to-Cocoon Conversion`,
+        kpi3Cap: `~30 kg leaf per 1 kg cocoon; ~1,500 kg leaf per 100 DFLs`,
+        kpi4Label: `100 DFLs Rearing Bed Area`,
+        kpi4Cap: `1,000 sq.ft (hot-dry) to 1,200 sq.ft (hot-humid)`,
+        t1: `1. Mulberry Garden Soil Health Management`,
+        t2: `2. Mulberry Plantation & Spacing Systems`,
+        t3: `3. Mulberry Leaf Quantity & Quality Assessment`,
+        t4: `4 & 5. Mulberry Irrigation, Fertigation & 66-Day Almanac`,
+        t6: `6. Leaf Harvest, Transport & Preservation`,
+        t7: `7. Silkworm Rearing House Construction (CSR&TI Model)`,
+        t8: `8–10. Egg Indent, Black Boxing, Chawki & Late-Age Rearing`,
+        t11: `11. Cocoon Spinning, Mounting & Marketing`,
+        t12: `12. Rearing Environment & Pest/Disease IPM`,
+        planTitle: `Interactive Field & Rearing Planner + Hygiene Checklist`,
+        mods: [
+          `Soil Health`, `Mulberry Plantation`, `Leaf Qty & Quality`, `Irrigation`,
+          `Fertigation`, `Leaf Harvest`, `Rearing House`, `Egg Indent`,
+          `Chawki Rearing`, `Late-Age Rearing`, `Spinning & Market`, `Environment & IPM`
+        ],
+        btnExport: `Download CSV Plan`,
+        btnReset: `Reset`,
+        btnResetConfirm: `Click again to reset`,
+        checkTitle: `Pre-Brushing & Crop Hygiene Checklist`,
+        lblUnit: `Garden Area Unit`,
+        lblArea: `Mulberry Garden Area`,
+        lblSys: `Plantation & Fertility System`,
+        lblDfl: `Target Egg Indent (DFLs / Crop)`,
+        lblClimate: `Rearing Climate Zone`,
+        outLeaf: `Estimated Leaf Required (30:1)`,
+        outArea: `Required Rearing Bed Area`,
+        outMount: `Bamboo Mountages (1.8×1.2 m)`,
+        outPlants: `Mulberry Plants Required`,
+        outNpk: `Annual NPK Dose (N : P : K)`,
+        outDis: `5% Bleaching Disinfectant (200 L)`,
+        langNote: `Active language: English (International Reference). All 23 Indian and 12 Asian languages available in one toggle.`
+      },
+      hi: {
+        kicker: `रेशम कृषि क्षेत्र पुस्तिका · भारत और एशिया तकनीकी मार्गदर्शिका`,
+        heroTitle: `शहतूत की मिट्टी से रेशम कोकून तक: संपूर्ण रेशम कृषि मार्गदर्शिका`,
+        heroLede: `शहतूत बागान मृदा स्वास्थ्य, रोपण, पत्तियों की गुणवत्ता व मात्रा आकलन, सिंचाई, उर्वरक प्रबंधन, पत्ती संरक्षण, कीटपालन गृह निर्माण, अंडा मांग (इंडेंट), चाकी व वयस्क कीटपालन, कोकून कताई, विपणन और पर्यावरण प्रबंधन।`,
+        langHeading: `भाषा बदलें (भारतीय एवं एशियाई)`,
+        langLabel: `भाषा चुनें / Select Language`,
+        regAll: `सभी (35)`, regIndia: `भारतीय (23)`, regAsia: `एशियाई (12)`,
+        indexTitle: `12-चरणीय रेशम उत्पादन मार्गदर्शिका`,
+        kpi1Label: `भारतीय रेशम अर्थव्यवस्था (2023–24)`,
+        kpi1Val: `76% शहतूत हिस्सा`,
+        kpi1Cap: `38,913 मी.टन कच्चे रेशम में 29,892 मी.टन शहतूत रेशम; 94.7 लाख लोगों को रोजगार, 15–20 वर्ष आय।`,
+        kpi2Label: `आदर्श मृदा pH व जैविक खाद`, kpi2Cap: `25 मी.टन गोबर खाद/हेक्टेयर/वर्ष (2 खुराक)`,
+        kpi3Label: `पत्ती–कोकून अनुपात`, kpi3Cap: `1 कि.ग्रा. कोकून हेतु ~30 कि.ग्रा. पत्ती; 100 DFLs हेतु ~1,500 कि.ग्रा.`,
+        kpi4Label: `100 DFLs बेड क्षेत्रफल`, kpi4Cap: `गर्म-शुष्क: 1,000 वर्ग फुट; गर्म-आर्द्र: 1,200 वर्ग फुट`,
+        t1: `1. शहतूत बागान मृदा स्वास्थ्य प्रबंधन`,
+        t2: `2. शहतूत रोपण एवं दूरी पद्धतियां`,
+        t3: `3. शहतूत पत्ती की मात्रा एवं गुणवत्ता आकलन`,
+        t4: `4 और 5. सिंचाई, फर्टीगेशन एवं 66-दिवसीय चक्र`,
+        t6: `6. पत्ती तुड़ाई, परिवहन एवं संरक्षण`,
+        t7: `7. रेशम कीटपालन गृह निर्माण (CSR&TI मॉडल)`,
+        t8: `8–10. अंडा इंडेंट, ब्लैक बॉक्सिंग, चाकी एवं वयस्क कीटपालन`,
+        t11: `11. कोकून कताई, माउंटिंग एवं विपणन`,
+        t12: `12. कीटपालन पर्यावरण एवं समेकित रोग-कीट प्रबंधन`,
+        planTitle: `इंटरैक्टिव रेशम खेत योजनाकार और स्वच्छता सूची`,
+        mods: [`मृदा स्वास्थ्य`, `शहतूत रोपण`, `पत्ती गुणवत्ता/मात्रा`, `सिंचाई`, `फर्टीगेशन`, `पत्ती तुड़ाई`, `कीटपालन गृह`, `अंडा इंडेंट`, `चाकी पालन`, `वयस्क पालन`, `कोकून व बाजार`, `पर्यावरण व IPM`],
+        btnExport: `CSV रिपोर्ट डाउनलोड`, btnReset: `रीसेट करें`, btnResetConfirm: `पुष्टि हेतु पुनः दबाएं`,
+        checkTitle: `ब्रशिंग पूर्व स्वच्छता जांच सूची`,
+        lblUnit: `क्षेत्रफल इकाई`, lblArea: `बागान क्षेत्रफल`, lblSys: `रोपण एवं उर्वरक प्रणाली`, lblDfl: `प्रति फसल अंडा समूह (DFLs)`, lblClimate: `जलवायु क्षेत्र`,
+        outLeaf: `अनुमानित पत्ती आवश्यकता`, outArea: `कीटपालन बेड क्षेत्रफल`, outMount: `बांस चंद्रिका (1.8×1.2 m)`, outPlants: `आवश्यक शहतूत पौधे`, outNpk: `वार्षिक NPK मात्रा`, outDis: `5% ब्लीचिंग घोल (200 L)`,
+        langNote: `चयनित भाषा: हिन्दी। सभी भारतीय और एशियाई भाषाएं एक ही टॉगल में उपलब्ध हैं।`
+      },
+      te: {
+        kicker: `పట్టు పరిశ్రమ క్షేత్ర మార్గదర్శి · భారత్ మరియు ఆసియా సమగ్ర సమాచారం`,
+        heroTitle: `మల్బరీ నేల నుండి పట్టు గూడు వరకు: సమగ్ర పట్టు సాగు మార్గదర్శి`,
+        heroLede: `మల్బరీ నేల ఆరోగ్యం, నాటడం, ఆకు నాణ్యత & పరిమాణ అంచనా, నీటిపారుదల, ఫెర్టిగేషన్, ఆకు నిల్వ, పురుగుల గృహ నిర్మాణం, గుడ్ల ఇండెంట్, చాకీ & పెద్ద పురుగుల పెంపకం, గూడు అల్లడం మరియు మార్కెటింగ్.`,
+        langHeading: `భాష మార్పు (భారతీయ & ఆసియా)`,
+        langLabel: `భాషను ఎంచుకోండి`,
+        regAll: `అన్నీ (35)`, regIndia: `భారతీయ (23)`, regAsia: `ఆసియా (12)`,
+        indexTitle: `12-దశల పట్టు సాగు మార్గదర్శి`,
+        kpi1Label: `భారత పట్టు ఆర్థిక వ్యవస్థ`, kpi1Val: `76% మల్బరీ వాటా`, kpi1Cap: `29,892 MT మల్బరీ పట్టు; 94.7 లక్షల మందికి ఉపాధి, 15–20 ఏళ్ల ఆదాయం.`,
+        kpi2Label: `ఆదర్శ నేల pH`, kpi2Cap: `హెక్టారుకు ఏటా 25 MT పశువుల ఎరువు`,
+        kpi3Label: `ఆకు–గూడు నిష్పత్తి`, kpi3Cap: `1 కిలో గూడుకు ~30 కిలోల ఆకు`,
+        kpi4Label: `100 DFLs బెడ్ విస్తీర్ణం`, kpi4Cap: `1,000 – 1,200 చ.అడుగులు`,
+        t1: `1. మల్బరీ తోట నేల ఆరోగ్య నిర్వహణ`, t2: `2. మల్బరీ నాటడం మరియు దూర పద్ధతులు`, t3: `3. మల్బరీ ఆకు పరిమాణం మరియు నాణ్యత అంచనా`,
+        t4: `4 & 5. నీటిపారుదల, ఫెర్టిగేషన్ మరియు 66-రోజుల క్యాలెండర్`, t6: `6. ఆకు కోత, రవాణా మరియు నిల్వ`, t7: `7. పట్టుపురుగుల పెంపకపు ఇల్లు నిర్మాణం`,
+        t8: `8–10. గుడ్ల ఇండెంట్, బ్లాక్ బాక్సింగ్, చాకీ & ప్రౌఢ పెంపకం`, t11: `11. గూడు అల్లడం, మౌంటింగ్ మరియు మార్కెటింగ్`, t12: `12. పెంపకపు వాతావరణం మరియు సస్యరక్షణ`,
+        planTitle: `ఇంటరాక్టివ్ పట్టు సాగు కాలిక్యులేటర్ & పరిశుభ్రత జాబితా`,
+        mods: [`నేల ఆరోగ్యం`, `మల్బరీ నాటడం`, `ఆకు నాణ్యత`, `నీటిపారుదల`, `ఫెర్టిగేషన్`, `ఆకు కోత`, `పెంపకపు ఇల్లు`, `గుడ్ల ఇండెంట్`, `చాకీ పెంపకం`, `ప్రౌఢ పెంపకం`, `గూడు & మార్కెట్`, `వాతావరణం & IPM`],
+        btnExport: `CSV నివేదిక`, btnReset: `రీసెట్`, btnResetConfirm: `మళ్ళీ నొక్కండి`,
+        checkTitle: `బ్రషింగ్ ముందు పరిశుభ్రత జాబితా`,
+        lblUnit: `విస్తీర్ణ ప్రమాణం`, lblArea: `తోట విస్తీర్ణం`, lblSys: `నాటు పద్ధతి`, lblDfl: `పంటకు గుడ్ల బ్యాచ్‌లు (DFLs)`, lblClimate: `వాతావరణ మండలం`,
+        outLeaf: `అవసరమైన ఆకు`, outArea: `బెడ్ విస్తీర్ణం`, outMount: `వెదురు చంద్రికలు`, outPlants: `మొత్తం మొక్కలు`, outNpk: `వార్షిక NPK`, outDis: `5% బ్లీచింగ్ ద్రావణం`,
+        langNote: `ప్రస్తుత భాష: తెలుగు. అన్ని భారతీయ మరియు ఆసియా భాషలు ఒకే టోగుల్‌లో అందుబాటులో ఉన్నాయి.`
+      },
+      ta: {
+        kicker: `பட்டு வளர்ப்பு களக் கையேடு · இந்தியா மற்றும் ஆசியா`,
+        heroTitle: `மல்பெரி மண்ணிலிருந்து பட்டுக்கூடு வரை: முழுமையான பட்டு வளர்ப்பு வழிகாட்டி`,
+        heroLede: `மல்பெரி தோட்ட மண் வளம், நடவு, இலை அளவு மற்றும் தரம், நீர்ப்பாசனம், உரப்பாசனம், இலை அறுவடை, புழு வளர்ப்பு மனை கட்டுமானம், முட்டை தேவை, சௌக்கி மற்றும் முதிர் புழு வளர்ப்பு, கூடு பின்னுதல் மற்றும் சந்தைப்படுத்தல்.`,
+        langHeading: `மொழி மாற்றி (இந்திய & ஆசிய)`, langLabel: `மொழியைத் தேர்ந்தெடுக்கவும்`,
+        regAll: `அனைத்தும் (35)`, regIndia: `இந்திய (23)`, regAsia: `ஆசிய (12)`,
+        indexTitle: `12-நிலை பட்டு வளர்ப்பு வழிகாட்டி`,
+        kpi1Label: `இந்திய பட்டு பொருளாதாரம்`, kpi1Val: `76% மல்பெரி பங்கு`, kpi1Cap: `29,892 MT மல்பெரி பட்டு; 94.7 லட்சம் வேலைவாய்ப்பு.`,
+        kpi2Label: `சிறந்த மண் pH`, kpi2Cap: `ஹெக்டேருக்கு ஆண்டுக்கு 25 MT தொழுஉரம்`,
+        kpi3Label: `இலை–கூடு விகிதம்`, kpi3Cap: `1 கிலோ கூட்டுக்கு ~30 கிலோ இலை`,
+        kpi4Label: `100 DFLs வளர்ப்பு பரப்பு`, kpi4Cap: `1,000 – 1,200 ச.அடி`,
+        t1: `1. மல்பெரி தோட்ட மண் வள மேலாண்மை`, t2: `2. மல்பெரி நடவு மற்றும் இடைவெளி முறைகள்`, t3: `3. மல்பெரி இலை அளவு மற்றும் தர மதிப்பீடு`,
+        t4: `4 & 5. நீர்ப்பாசனம், உரப்பாசனம் & 66-நாள் அட்டவணை`, t6: `6. இலை அறுவடை மற்றும் பாதுகாப்பு`, t7: `7. பட்டுப்புழு வளர்ப்பு மனை கட்டுமானம்`,
+        t8: `8–10. முட்டை தேவை, பிளாக் பாக்சிங், சௌக்கி & முதிர் புழு வளர்ப்பு`, t11: `11. கூடு பின்னுதல் மற்றும் சந்தைப்படுத்தல்`, t12: `12. வளர்ப்பு சூழல் & பூச்சி-நோய் மேலாண்மை`,
+        planTitle: `ஊடாடும் பட்டு வளர்ப்பு கணக்கீட்டாளர்`,
+        mods: [`மண் வளம்`, `மல்பெரி நடவு`, `இலை தரம்`, `நீர்ப்பாசனம்`, `உரப்பாசனம்`, `இலை அறுவடை`, `வளர்ப்பு மனை`, `முட்டை தேவை`, `சௌக்கி வளர்ப்பு`, `முதிர் புழு`, `கூடு & சந்தை`, `சூழல் & IPM`],
+        btnExport: `CSV பதிவிறக்கம்`, btnReset: `மீட்டமை`, btnResetConfirm: `உறுதி செய்ய மீண்டும் அழுத்தவும்`,
+        checkTitle: `சுகாதார சரிபார்ப்பு பட்டியல்`,
+        lblUnit: `பரப்பளவு அலகு`, lblArea: `தோட்ட பரப்பளவு`, lblSys: `சாகுபடி முறை`, lblDfl: `DFLs எண்ணிக்கை`, lblClimate: `காலநிலை மண்டலம்`,
+        outLeaf: `தேவையான இலை`, outArea: `வளர்ப்பு படுக்கை பரப்பு`, outMount: `மூங்கில் சந்திரிகைகள்`, outPlants: `மல்பெரி செடிகள்`, outNpk: `ஆண்டு NPK அளவு`, outDis: `5% பிளீச்சிங் கரைசல்`,
+        langNote: `தற்போதைய மொழி: தமிழ். அனைத்து இந்திய மற்றும் ஆசிய மொழிகளும் ஒரே மாற்றியில் உள்ளன.`
+      },
+      mr: {
+        kicker: `रेशीम शेती क्षेत्रीय पुस्तिका · भारत व आशिया`,
+        heroTitle: `तुतीच्या मातीपासून रेशीम कोषापर्यंत: संपूर्ण रेशीम उद्योग मार्गदर्शक`,
+        heroLede: `तुती बाग मृदा आरोग्य, लागवड, पाला गुणवत्ता व प्रमाण मूल्यांकन, सिंचन, फर्टिगेशन, पाला काढणी, कीटक संगोपन गृह बांधकाम, अंडीपुंज मागणी, चॉकी व प्रौढ अळी संगोपन, कोष विणणे व ई-नाम बाजारपेठ.`,
+        langHeading: `भाषा निवडा (भारतीय व आशियाई)`, langLabel: `भाषा निवडा`,
+        regAll: `सर्व (35)`, regIndia: `भारतीय (23)`, regAsia: `आशियाई (12)`,
+        indexTitle: `12-टप्प्यांची रेशीम शेती मार्गदर्शिका`,
+        kpi1Label: `भारतीय रेशीम अर्थव्यवस्था`, kpi1Val: `76% तुती वाटा`, kpi1Cap: `15–20 वर्षे उत्पन्न; वर्षातून 5–10 पिके.`,
+        kpi2Label: `आदर्श माती सामू (pH)`, kpi2Cap: `25 मे.टन शेणखत/हेक्टर/वर्ष`,
+        kpi3Label: `पाला–कोष गुणोत्तर`, kpi3Cap: `1 किलो कोषासाठी ~30 किलो पाला`,
+        kpi4Label: `100 अंडीपुंज क्षेत्रफळ`, kpi4Cap: `1,000 – 1,200 चौ.फूट`,
+        t1: `1. तुती बाग मृदा आरोग्य व्यवस्थापन`, t2: `2. तुती लागवड पद्धती`, t3: `3. तुती पाला प्रमाण व गुणवत्ता मूल्यांकन`,
+        t4: `4 व 5. सिंचन, फर्टिगेशन आणि 66-दिवसांचे वेळापत्रक`, t6: `6. पाला काढणी, वाहतूक व साठवणूक`, t7: `7. रेशीम कीटक संगोपन गृह बांधकाम`,
+        t8: `8–10. अंडीपुंज मागणी, ब्लॅक बॉक्सिंग, चॉकी व प्रौढ संगोपन`, t11: `11. कोष विणणे, माउंटिंग व ई-नाम मार्केटिंग`, t12: `12. संगोपन पर्यावरण व कीड-रोग नियंत्रण`,
+        planTitle: `संवादात्मक रेशीम शेती नियोजक व स्वच्छता यादी`,
+        mods: [`मृदा आरोग्य`, `तुती लागवड`, `पाला गुणवत्ता`, `सिंचन`, `फर्टिगेशन`, `पाला काढणी`, `संगोपन गृह`, `अंडीपुंज मागणी`, `चॉकी संगोपन`, `प्रौढ संगोपन`, `कोष व बाजार`, `पर्यावरण व IPM`],
+        btnExport: `CSV डाउनलोड`, btnReset: `रीसेट`, btnResetConfirm: `पुन्हा क्लिक करा`,
+        checkTitle: `स्वच्छता तपासणी यादी`,
+        lblUnit: `क्षेत्रफळ एकक`, lblArea: `बाग क्षेत्रफळ`, lblSys: `लागवड पद्धत`, lblDfl: `अंडीपुंज (DFLs)`, lblClimate: `हवामान विभाग`,
+        outLeaf: `अंदाजित पाला गरज`, outArea: `संगोपन बेड क्षेत्र`, outMount: `बांबू चंद्रिका`, outPlants: `आवश्यक तुती झाडे`, outNpk: `वार्षिक NPK`, outDis: `5% ब्लिचिंग द्रावण`,
+        langNote: `सध्याची भाषा: मराठी. बारामती e-NAM सह संपूर्ण माहिती एकाच टॉगलमध्ये उपलब्ध.`
+      },
+      bn: {
+        kicker: `রেশম চাষ ক্ষেত্র নির্দেশিকা · ভারত ও এশিয়া`,
+        heroTitle: `তুঁত মাটি থেকে রেশম গুটি: সম্পূর্ণ রেশম চাষ নির্দেশিকা`,
+        heroLede: `তুঁত বাগানের মাটির স্বাস্থ্য, চারা রোপণ, পাতার গুণমান ও পরিমাণ নির্ধারণ, সেচ, ফার্টিগেশন, পাতা সংগ্রহ, পলুঘর নির্মাণ, ডিমের চাহিদা, চাকি ও পরিণত পলু পালন, গুটি বাঁধা ও বিপণন।`,
+        langHeading: `ভাষা পরিবর্তন (ভারতীয় ও এশীয়)`, langLabel: `ভাষা নির্বাচন করুন`,
+        regAll: `সব (35)`, regIndia: `ভারতীয় (23)`, regAsia: `এশীয় (12)`,
+        indexTitle: `১২-ধাপের রেশম চাষ নির্দেশিকা`,
+        kpi1Label: `ভারতীয় রেশম অর্থনীতি`, kpi1Val: `76% তুঁত রেশম`, kpi1Cap: `৯৪.৭ লক্ষ মানুষের কর্মসংস্থান; ১৫–২০ বছর উৎপাদন।`,
+        kpi2Label: `আদর্শ মাটির pH`, kpi2Cap: `বছরে হেক্টর প্রতি ২৫ মে.টন জৈব সার`,
+        kpi3Label: `পাতা–গুটি অনুপাত`, kpi3Cap: `১ কেজি গুটির জন্য ~৩০ কেজি পাতা`,
+        kpi4Label: `১০০ DFLs পালনের স্থান`, kpi4Cap: `১,০০০ – ১,২০০ বর্গফুট`,
+        t1: `১. তুঁত বাগানের মাটির স্বাস্থ্য ব্যবস্থাপনা`, t2: `২. তুঁত রোপণ ও দূরত্ব পদ্ধতি`, t3: `৩. তুঁত পাতার পরিমাণ ও গুণমান মূল্যায়ন`,
+        t4: `৪ ও ৫. সেচ, ফার্টিগেশন ও ৬৬-দিনের সূচি`, t6: `৬. পাতা সংগ্রহ, পরিবহন ও সংরক্ষণ`, t7: `৭. রেশম পলুঘর নির্মাণ`,
+        t8: `৮–১০. ডিমের চাহিদা, ব্ল্যাক বক্সিং, চাকি ও পরিণত পালন`, t11: `১১. গুটি বাঁধা, মাউন্টিং ও বিপণন`, t12: `১২. পলুঘরের পরিবেশ ও রোগ-পোকা দমন`,
+        planTitle: `ইন্টারেক্টিভ রেশম চাষ ক্যালকুলেটর`,
+        mods: [`মাটির স্বাস্থ্য`, `তুঁত রোপণ`, `পাতার গুণমান`, `সেচ`, `ফার্টিগেশন`, `পাতা সংগ্রহ`, `পলুঘর`, `ডিমের চাহিদা`, `চাকি পালন`, `পরিণত পালন`, `গুটি ও বাজার`, `পরিবেশ ও IPM`],
+        btnExport: `CSV ডাউনলোড`, btnReset: `রিসেট`, btnResetConfirm: `নিশ্চিত করতে আবার ক্লিক করুন`,
+        checkTitle: `পরিচ্ছন্নতা তালিকা`, lblUnit: `এলাকার একক`, lblArea: `বাগানের আয়তন`, lblSys: `চাষ পদ্ধতি`, lblDfl: `DFLs সংখ্যা`, lblClimate: `জলবায়ু`,
+        outLeaf: `প্রয়োজনীয় পাতা`, outArea: `পলুঘরের শয্যা`, outMount: `বাঁশের চন্দ্রকি`, outPlants: `তুঁত গাছের সংখ্যা`, outNpk: `বার্ষিক NPK`, outDis: `৫% ব্লিচিং দ্রবণ`,
+        langNote: `বর্তমান ভাষা: বাংলা। সকল ভারতীয় ও এশীয় ভাষা এক টগলে উপলব্ধ।`
+      },
+      ja: {
+        kicker: `養蚕技術フィールドマニュアル · インド・アジア総合版`,
+        heroTitle: `桑園の土壌管理から繭の出荷まで：総合養蚕技術ガイド`,
+        heroLede: `桑園の土壌管理、植栽密度、桑葉の収量と品質評価、灌漑、施肥管理、収穫と保存、蚕室設計、蚕種発注、稚蚕・壮蚕飼育、上族・繭出荷、飼育環境と病害虫防除を網羅。`,
+        langHeading: `言語切替（インド・アジア全言語）`, langLabel: `言語を選択 / Select Language`,
+        regAll: `すべて (35)`, regIndia: `インド (23)`, regAsia: `アジア (12)`,
+        indexTitle: `12段階 養蚕技術インデックス`,
+        kpi1Label: `インド生糸生産の桑蚕比率`, kpi1Val: `76% 桑蚕シェア`, kpi1Cap: `年5〜10回の掃立が可能。1度の植栽で15〜20年収穫。`,
+        kpi2Label: `適正土壌 pH`, kpi2Cap: `年間堆肥 25 MT/ha（2回分施）`,
+        kpi3Label: `桑葉・繭換算比`, kpi3Cap: `生繭1kgあたり桑葉約30kg`,
+        kpi4Label: `100 DFLs 蚕座面積`, kpi4Cap: `乾燥地 100 m² · 湿潤地 120 m²`,
+        t1: `1. 桑園の土壌健康管理`, t2: `2. 桑の植栽・仕立法`, t3: `3. 桑葉の収量と品質評価`,
+        t4: `4 & 5. 灌漑・施肥管理と66日栽培暦`, t6: `6. 桑葉の収穫・運搬・貯桑`, t7: `7. 蚕室の設計と建築`,
+        t8: `8–10. 蚕種発注・暗黒処理・稚蚕および壮蚕飼育`, t11: `11. 営繭・上族と繭市場`, t12: `12. 飼育環境と病害虫総合防除`,
+        planTitle: `養蚕設計シミュレーター & 衛生チェックリスト`,
+        mods: [`土壌管理`, `桑植栽`, `桑葉品質/量`, `灌漑`, `施肥`, `収穫保存`, `蚕室建築`, `蚕種発注`, `稚蚕飼育`, `壮蚕飼育`, `上族・出荷`, `環境・防除`],
+        btnExport: `CSV出力`, btnReset: `リセット`, btnResetConfirm: `もう一度押して確定`,
+        checkTitle: `掃立前 消毒・衛生チェックリスト`, lblUnit: `面積単位`, lblArea: `桑園面積`, lblSys: `栽培体系`, lblDfl: `掃立卵量 (DFLs)`, lblClimate: `気候区分`,
+        outLeaf: `必要桑葉量`, outArea: `必要蚕座面積`, outMount: `竹製蔟 (1.8×1.2 m)`, outPlants: `必要桑苗本数`, outNpk: `年間 NPK 施用量`, outDis: `5% さらし粉消毒液`,
+        langNote: `現在の言語: 日本語。1つのトグルで全インド・アジア言語に切り替え可能です。`
+      },
+      zh: {
+        kicker: `亚洲及印度蚕桑技术手册 · 从桑园到蚕茧全流程`,
+        heroTitle: `从桑园土壤到蚕茧上市：综合蚕桑养殖技术指南`,
+        heroLede: `涵盖桑园土壤健康管理、桑树种植密度、桑叶产量与品质评估、灌溉与水肥一体化、采叶保鲜、蚕室建造、蚕种预订、小蚕共育、大蚕条桑育、上蔟营茧、市场销售及环境病虫害防治。`,
+        langHeading: `语言切换（印度及亚洲语言）`, langLabel: `选择语言 / Select Language`,
+        regAll: `全部 (35)`, regIndia: `印度 (23)`, regAsia: `亚洲 (12)`,
+        indexTitle: `12阶段蚕桑技术导航`,
+        kpi1Label: `桑蚕产业占比`, kpi1Val: `76% 桑蚕丝`, kpi1Cap: `一次栽桑收益15–20年，年可养蚕5–10批次。`,
+        kpi2Label: `理想土壤 pH`, kpi2Cap: `每年每公顷施用25吨农家肥`,
+        kpi3Label: `叶茧转化率`, kpi3Cap: `每公斤鲜茧约需30公斤桑叶`,
+        kpi4Label: `100张种蚕座面积`, kpi4Cap: `干热区 100 m² · 湿热区 120 m²`,
+        t1: `1. 桑园土壤健康管理`, t2: `2. 桑树种植与株行距配置`, t3: `3. 桑叶产量与品质评估`,
+        t4: `4 & 5. 桑园灌溉、水肥管理与66天农事历`, t6: `6. 采叶、运输与贮桑保鲜`, t7: `7. 蚕室建造设计规范`,
+        t8: `8–10. 蚕种预订、遮黑孵化、小蚕与大蚕饲养`, t11: `11. 上蔟营茧与蚕茧交易`, t12: `12. 养蚕环境控制与病虫害综合防治`,
+        planTitle: `蚕桑生产计算器与消毒检查表`,
+        mods: [`土壤管理`, `桑树种植`, `桑叶品质`, `桑园灌溉`, `水肥管理`, `采叶保鲜`, `蚕室建造`, `蚕种预订`, `小蚕共育`, `大蚕饲养`, `上蔟销售`, `环境与防治`],
+        btnExport: `导出 CSV 方案`, btnReset: `重置`, btnResetConfirm: `再次点击确认重置`,
+        checkTitle: `收蚁前消毒卫生检查表`, lblUnit: `面积单位`, lblArea: `桑园面积`, lblSys: `种植与施肥模式`, lblDfl: `养蚕批数 (DFLs)`, lblClimate: `气候类型`,
+        outLeaf: `预计需桑叶`, outArea: `所需蚕座面积`, outMount: `竹蔟数量 (1.8×1.2 m)`, outPlants: `桑苗株数`, outNpk: `年度 NPK 施用量`, outDis: `5% 漂白粉消毒液`,
+        langNote: `当前语言：中文（简体）。单一开关即可切换全部印度及亚洲语言。`
+      },
+      ko: {
+        kicker: `인도·아시아 통합 양잠 기술 매뉴얼`,
+        heroTitle: `뽕밭 토양 관리부터 누에고치 출하까지: 종합 양잠 안내서`,
+        heroLede: `뽕밭 토양 건강, 식재, 뽕잎 수량·품질 평가, 관개, 시비, 수확 및 저장, 잠실 건축, 잠종 신청, 치잠·장잠 사육, 상족 및 고치 출하, 사육 환경·병해충 관리 총람.`,
+        langHeading: `언어 전환 (인도 및 아시아)`, langLabel: `언어 선택`,
+        regAll: `전체 (35)`, regIndia: `인도 (23)`, regAsia: `아시아 (12)`,
+        indexTitle: `12단계 양잠 공정 바로가기`,
+        kpi1Label: `인도 생사 내 뽕누에 비중`, kpi1Val: `76% 뽕누에`, kpi1Cap: `1회 식재로 15~20년 수확, 연 5~10회 사육 가능.`,
+        kpi2Label: `적정 토양 pH`, kpi2Cap: `연간 퇴비 25 MT/ha`,
+        kpi3Label: `뽕잎–고치 비율`, kpi3Cap: `고치 1kg당 뽕잎 약 30kg`,
+        kpi4Label: `100 DFLs 잠좌 면적`, kpi4Cap: `100 – 120 m²`,
+        t1: `1. 뽕밭 토양 건강 관리`, t2: `2. 뽕나무 식재 및 재식거리`, t3: `3. 뽕잎 수량 및 품질 평가`,
+        t4: `4 & 5. 관개, 시비 및 66일 관리 주기`, t6: `6. 뽕잎 수확, 운반 및 저장`, t7: `7. 잠실 건축 설계`,
+        t8: `8–10. 잠종 신청, 암실 처리, 치잠 및 장잠 사육`, t11: `11. 상족·영견 및 고치 유통`, t12: `12. 사육 환경 및 병해충 통합 방제`,
+        planTitle: `양잠 설계 계산기 및 위생 점검표`,
+        mods: [`토양관리`, `뽕나무식재`, `뽕잎품질/량`, `관개`, `시비관리`, `수확저장`, `잠실건축`, `잠종신청`, `치잠사육`, `장잠사육`, `상족·유통`, `환경·방제`],
+        btnExport: `CSV 내보내기`, btnReset: `초기화`, btnResetConfirm: `다시 눌러 초기화`,
+        checkTitle: `소독 및 위생 점검표`, lblUnit: `면적 단위`, lblArea: `뽕밭 면적`, lblSys: `재배 방식`, lblDfl: `잠종 수량 (DFLs)`, lblClimate: `기후 구분`,
+        outLeaf: `필요 뽕잎량`, outArea: `잠좌 면적`, outMount: `대나무 섶 수량`, outPlants: `필요 뽕나무 주수`, outNpk: `연간 NPK 시비량`, outDis: `5% 표백분 소독액`,
+        langNote: `현재 언어: 한국어. 하나의 토글로 모든 인도 및 아시아 언어를 지원합니다.`
+      },
+      vi: {
+        kicker: `Cẩm nang Dâu Tằm Tơ · Ấn Độ & Châu Á`,
+        heroTitle: `Từ Đất Trồng Dâu Đến Kén Tằm: Hướng Dẫn Nghề Dâu Tằm Toàn Diện`,
+        heroLede: `Quản lý sức khỏe đất trồng dâu, kỹ thuật trồng, đánh giá năng suất và chất lượng lá dâu, tưới tiêu, bón phân, thu hái và bảo quản lá, xây dựng nhà nuôi tằm, đặt trứng giống, nuôi tằm con, tằm lớn, lên né đóng kén và tiêu thụ.`,
+        langHeading: `Chuyển đổi ngôn ngữ (Ấn Độ & Châu Á)`, langLabel: `Chọn ngôn ngữ`,
+        regAll: `Tất cả (35)`, regIndia: `Ấn Độ (23)`, regAsia: `Châu Á (12)`,
+        indexTitle: `12 Bước Quy Trình Dâu Tằm Tơ`,
+        kpi1Label: `Tỷ trọng tơ dâu tằm`, kpi1Val: `76% Tơ Dâu`, kpi1Cap: `15–20 năm thu hoạch; 5–10 lứa/năm.`,
+        kpi2Label: `Độ pH đất lý tưởng`, kpi2Cap: `25 tấn phân chuồng/ha/năm`,
+        kpi3Label: `Tỷ lệ Lá : Kén`, kpi3Cap: `~30 kg lá cho 1 kg kén`,
+        kpi4Label: `Diện tích 100 DFLs`, kpi4Cap: `100 – 120 m²`,
+        t1: `1. Quản lý sức khỏe đất vườn dâu`, t2: `2. Kỹ thuật trồng dâu & mật độ`, t3: `3. Đánh giá số lượng & chất lượng lá dâu`,
+        t4: `4 & 5. Tưới tiêu, bón phân & chu kỳ 66 ngày`, t6: `6. Thu hái, vận chuyển & bảo quản lá`, t7: `7. Xây dựng nhà nuôi tằm chuẩn`,
+        t8: `8–10. Đặt trứng giống, ủ tối, nuôi tằm con & tằm lớn`, t11: `11. Lên né đóng kén & thị trường kén`, t12: `12. Quản lý môi trường & phòng trừ sâu bệnh`,
+        planTitle: `Công cụ tính toán vườn dâu & Danh mục vệ sinh`,
+        mods: [`Sức khỏe đất`, `Trồng dâu`, `Chất lượng lá`, `Tưới tiêu`, `Bón phân`, `Thu hái lá`, `Nhà nuôi tằm`, `Đặt trứng`, `Nuôi tằm con`, `Nuôi tằm lớn`, `Đóng kén & Bán`, `Môi trường IPM`],
+        btnExport: `Tải báo cáo CSV`, btnReset: `Đặt lại`, btnResetConfirm: `Nhấn lại để xác nhận`,
+        checkTitle: `Danh mục vệ sinh trước khi nuôi`, lblUnit: `Đơn vị diện tích`, lblArea: `Diện tích vườn dâu`, lblSys: `Hệ thống canh tác`, lblDfl: `Số vòng trứng (DFLs)`, lblClimate: `Vùng khí hậu`,
+        outLeaf: `Lượng lá cần thiết`, outArea: `Diện tích nong tằm`, outMount: `Số né tre (1.8×1.2 m)`, outPlants: `Số cây dâu cần`, outNpk: `Phân NPK hàng năm`, outDis: `Dung dịch Clorua vôi 5%`,
+        langNote: `Ngôn ngữ hiện tại: Tiếng Việt. Tất cả ngôn ngữ Ấn Độ và Châu Á trong một nút chuyển.`
+      },
+      th: {
+        kicker: `คู่มือหม่อนไหมครบวงจร · อินเดียและเอเชีย`,
+        heroTitle: `จากดินปลูกหม่อนสู่รังไหม: คู่มือการปลูกหม่อนเลี้ยงไหมครบวงจร`,
+        heroLede: `การจัดการดินแปลงหม่อน การปลูก การประเมินปริมาณและคุณภาพใบหม่อน การให้น้ำ การให้ปุ๋ย การเก็บเกี่ยวและเก็บรักษาใบ การสร้างโรงเรือนเลี้ยงไหม การสั่งจองไข่ไหม การเลี้ยงไหมวัยอ่อนและวัยแก่ การขึ้นจ่อ การตลาด และการจัดการสิ่งแวดล้อม`,
+        langHeading: `สลับภาษา (อินเดียและเอเชีย)`, langLabel: `เลือกภาษา`,
+        regAll: `ทั้งหมด (35)`, regIndia: `อินเดีย (23)`, regAsia: `เอเชีย (12)`,
+        indexTitle: `คู่มือหม่อนไหม 12 ขั้นตอน`,
+        kpi1Label: `สัดส่วนไหมหม่อน`, kpi1Val: `76% ไหมหม่อน`, kpi1Cap: `เก็บเกี่ยว 15–20 ปี เลี้ยงได้ 5–10 รุ่นต่อปี`,
+        kpi2Label: `ค่า pH ดินที่เหมาะสม`, kpi2Cap: `ปุ๋ยคอก 25 ตัน/เฮกตาร์/ปี`,
+        kpi3Label: `อัตราส่วนใบต่อรังไหม`, kpi3Cap: `ใบหม่อน ~30 กก. ต่อรังไหม 1 กก.`,
+        kpi4Label: `พื้นที่เลี้ยง 100 DFLs`, kpi4Cap: `100 – 120 ตร.ม.`,
+        t1: `1. การจัดการสุขภาพดินแปลงหม่อน`, t2: `2. การปลูกหม่อนและระยะปลูก`, t3: `3. การประเมินปริมาณและคุณภาพใบหม่อน`,
+        t4: `4 & 5. การให้น้ำ ปุ๋ย และตาราง 66 วัน`, t6: `6. การเก็บเกี่ยวและเก็บรักษาใบหม่อน`, t7: `7. การสร้างโรงเรือนเลี้ยงไหม`,
+        t8: `8–10. การจองไข่ไหม การเลี้ยงไหมวัยอ่อนและวัยแก่`, t11: `11. การขึ้นจ่อทำรังและการตลาด`, t12: `12. การจัดการสิ่งแวดล้อมและศัตรูพืช`,
+        planTitle: `เครื่องคำนวณแปลงหม่อนและรายการตรวจสอบสุขอนามัย`,
+        mods: [`สุขภาพดิน`, `การปลูกหม่อน`, `คุณภาพใบ`, `การให้น้ำ`, `การให้ปุ๋ย`, `เก็บเกี่ยวใบ`, `โรงเรือนไหม`, `จองไข่ไหม`, `ไหมวัยอ่อน`, `ไหมวัยแก่`, `ทำรังและตลาด`, `สิ่งแวดล้อม IPM`],
+        btnExport: `ดาวน์โหลด CSV`, btnReset: `รีเซ็ต`, btnResetConfirm: `คลิกอีกครั้งเพื่อยืนยัน`,
+        checkTitle: `รายการตรวจสอบความสะอาดก่อนเลี้ยง`, lblUnit: `หน่วยพื้นที่`, lblArea: `พื้นที่แปลงหม่อน`, lblSys: `ระบบการปลูก`, lblDfl: `จำนวนแผ่นไข่ (DFLs)`, lblClimate: `เขตภูมิอากาศ`,
+        outLeaf: `ปริมาณใบหม่อนที่ต้องใช้`, outArea: `พื้นที่เลี้ยงไหม`, outMount: `จำนวนจ่อไม้ไผ่`, outPlants: `จำนวนต้นหม่อน`, outNpk: `ปุ๋ย NPK ต่อปี`, outDis: `น้ำยาฆ่าเชื้อคลอรีน 5%`,
+        langNote: `ภาษาปัจจุบัน: ภาษาไทย รองรับทุกภาษาในอินเดียและเอเชียในตัวสลับเดียว`
+      }
+    };
+
+    /* Concise native module & title packs for remaining 24 Indian & Asian languages */
+    var EXTRA_PACKS = {
+      ml: { h: `മൾബറി മണ്ണിൽ നിന്ന് പട്ടുനൂൽക്കൂടിലേക്ക്: സമഗ്ര പട്ടുനൂൽ കൃഷി കൈപ്പുസ്തകം`, m: [`മണ്ണിന്റെ ആരോഗ്യം`, `മൾബറി നടീൽ`, `ഇല ഗുണമേന്മ`, `ജലസേചനം`, `വളപ്രയോഗം`, `ഇല വിളവെടുപ്പ്`, `വളർത്തൽ പുര`, `മുട്ട ആവശ്യകത`, `ചാക്കി വളർത്തൽ`, `പ്രായപൂർത്തിയായ പുഴു`, `കൂട് നിർമ്മാണവും വിപണിയും`, `പരിസ്ഥിതിയും IPM ഉം`] },
+      gu: { h: `શેતૂરની માટીથી રેશમના કોશેટા સુધી: સંપૂર્ણ રેશમ ખેતી માર્ગદર્શિકા`, m: [`જમીન આરોગ્ય`, `શેતૂર વાવેતર`, `પાંદડાની ગુણવત્તા`, `પિયત`, `ખાતર વ્યવસ્થાપન`, `પાંદડાની કાપણી`, `ઉછેર ગૃહ`, `ઈંડાની માંગ`, `ચાકી ઉછેર`, `પુખ્ત કીડા ઉછેર`, `કોશેટા અને બજાર`, `પર્યાવરણ અને IPM`] },
+      pa: { h: `ਸ਼ਹਿਤੂਤ ਦੀ ਮਿੱਟੀ ਤੋਂ ਰੇਸ਼ਮ ਦੇ ਕੋਏ ਤੱਕ: ਸੰਪੂਰਨ ਰੇਸ਼ਮ ਖੇਤੀ ਗਾਈਡ`, m: [`ਮਿੱਟੀ ਦੀ ਸਿਹਤ`, `ਸ਼ਹਿਤੂਤ ਬਿਜਾਈ`, `ਪੱਤੇ ਦੀ ਗੁਣਵੱਤਾ`, `ਸਿੰਚਾਈ`, `ਖਾਦ ਪ੍ਰਬੰਧਨ`, `ਪੱਤੇ ਦੀ ਤੁੜਾਈ`, `ਪਾਲਣ ਘਰ`, `ਆਂਡੇ ਦੀ ਮੰਗ`, `ਚਾਕੀ ਪਾਲਣ`, `ਵੱਡੇ ਕੀੜੇ ਪਾਲਣ`, `ਕੋਏ ਅਤੇ ਮੰਡੀਕਰਨ`, `ਵਾਤਾਵਰਣ ਅਤੇ IPM`] },
+      or: { h: `ତୁତ ମାଟିରୁ ରେଶମ କୋଷା ପର୍ଯ୍ୟନ୍ତ: ସମ୍ପୂର୍ଣ୍ଣ ରେଶମ ଚାଷ ମାର୍ଗଦର୍ଶିକା`, m: [`ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ`, `ତୁତ ରୋପଣ`, `ପତ୍ରର ଗୁଣବତ୍ତା`, `ଜଳସେଚନ`, `ସାର ପରିଚାଳନା`, `ପତ୍ର ଅମଳ`, `ପାଳନ ଗୃହ`, `ଅଣ୍ଡା ଚାହିଦା`, `ଚାକି ପାଳନ`, `ବୟସ୍କ ପୋକ ପାଳନ`, `କୋଷା ଓ ବିପଣନ`, `ପରିବେଶ ଓ IPM`] },
+      as: { h: `নুনী মাটিৰ পৰা পাটপলুৰ কোঁহলৈ: সম্পূৰ্ণ ৰেচম কৃষি হাতপুথি`, m: [`মাটিৰ স্বাস্থ্য`, `নুনী ৰোপণ`, `পাতৰ গুণাগুণ`, `জলসিঞ্চন`, `সাৰ ব্যৱস্থাপনা`, `পাত সংগ্ৰহ`, `পলু ঘৰ নিৰ্মাণ`, `কণীৰ চাহিদা`, `চাকি পালন`, `ডাঙৰ পলু পালন`, `কোঁহ আৰু বজাৰ`, `পৰিৱেশ আৰু IPM`] },
+      ur: { h: `شہتوت کی مٹی سے ریشم کے کوئے تک: مکمل ریشم بانی رہنما`, m: [`مٹی کی صحت`, `شہتوت کی کاشت`, `پتوں کا معیار`, `آبپاشی`, `کھاد کا نظام`, `پتوں کی کٹائی`, `کیڑوں کا گھر`, `انڈوں کی طلب`, `چاکی پرورش`, `بالغ کیڑوں کی پرورش`, `کویا اور مارکیٹنگ`, `ماحولیات اور IPM`] },
+      sa: { h: `तूतभूमितः कौशेयकोशपर्यन्तम्: समग्रं कौशेयकर्मशास्त्रम्`, m: [`मृत्स्वास्थ्यम्`, `तूतारोपणम्`, `पत्रगुणवत्ता`, `सिञ्चनम्`, `उर्वरकप्रयोगः`, `पत्रसङ्ग्रहः`, `कीटगृहनिर्माणम्`, `अण्डप्रार्थना`, `शावकपालनम्`, `प्रौढकीटपालनम्`, `कोशनिर्माणं विपणनं च`, `पर्यावरणरक्षणम्`] },
+      kok: { h: `तुतीच्या मातयेसावन रेशीम कोसामेरेन: संपूर्ण रेशीम शेती मार्गदर्शिका`, m: [`माती भलायकी`, `तुती लागवड`, `पानांची गुणवत्ता`, `उदक पुरवण`, `सारें वेवस्थापन`, `पानां काडप`, `पोसपाचें घर`, `तंत्यां मागणी`, `चाकी पोसप`, `व्हड किडे पोसप`, `कोस आनी बाजार`, `पर्यावरण आनी IPM`] },
+      mni: { h: `কব্রং লৈবাকদগী মুগা কোস ফাওবা: মপুং ওইবা সেরিকলচর লমজিং`, m: [`লৈবাক হকশেল`, `কব্রং থাবা`, `মনাগী মগুন`, `ঈশিং থাদবা`, `হার থাদবা`, `মনা খোম্বা`, `তিল য়োকফম`, `মরু নিংবা`, `চাওকি য়োকপা`, `অচৌবা তিল য়োকপা`, `কোস অমসুং কৈথেল`, `অকোয়বা অমসুং IPM`] },
+      ne: { h: `किम्बुको माटोदेखि रेशम कोयासम्म: समग्र रेशम खेती निर्देशिका`, m: [`माटोको स्वास्थ्य`, `किम्बु रोपण`, `पातको गुणस्तर`, `सिँचाइ`, `मलखाद व्यवस्थापन`, `पात सङ्कलन`, `कीरा घर निर्माण`, `अण्डा माग`, `चाकी पालन`, `वयस्क कीरा पालन`, `कोया र बजार`, `वातावरण र IPM`] },
+      mai: { h: `शहतूत माटि सँ रेशम कोया धरि: समग्र रेशम खेती मार्गदर्शिका`, m: [`माटिक स्वास्थ्य`, `शहतूत रोपण`, `पातक गुणवत्ता`, `सिँचाइ`, `उर्वरक प्रबंधन`, `पातक कटनी`, `कीटपालन घर`, `अंडाक मांग`, `चाकी पालन`, `प्रौढ कीट पालन`, `कोया आ बाजार`, `पर्यावरण आ IPM`] },
+      doi: { h: `शहतूत दी मिट्टी थमां रेशम कोये तगर: समग्र रेशम खेती गाइड`, m: [`मिट्टी सेहत`, `शहतूत बीजाई`, `पत्तें दी गुणवत्ता`, `सिंचाई`, `खाद प्रबंधन`, `पत्तें दी तुड़ाई`, `कीट घर`, `आंडे दी मांग`, `चाकी पालन`, `बड्डे कीड़े पालन`, `कोया ते बाजार`, `वातावरण ते IPM`] },
+      ks: { h: `تۄل مؠژِ پؠٹھہٕ ریشم کۄسہِ تام: مُکمل ریشم کاشتکاری گایڈ`, m: [`مؠژِ ہٕنٛز صحت`, `تۄل لگاون`, `پَنَن ہُنٛد معیار`, `آبپاشی`, `کھاد نظام`, `پَنہٕ ژھٹُن`, `کِمَن ہُنٛد گَرٕ`, `ٹھوٗل مَنٛگ`, `چاکی پالُن`, `بَڑؠ کِم پالُن`, `کۄسہٕ تہٕ بازار`, `ماحول تہٕ IPM`] },
+      sd: { h: `توت جي مٽيءَ کان ريشم جي ڪوئي تائين: مڪمل ريشم سازي گائيڊ`, m: [`مٽيءَ جي صحت`, `توت پوکڻ`, `پنن جو معيار`, `آبپاشي`, `ڀاڻ جو انتظام`, `پن ڪٽڻ`, `ڪيڙن جو گهر`, `آنا گهرڻ`, `چاڪي پرورش`, `وڏا ڪيڙا`, `ڪوئو ۽ مارڪيٽ`, `ماحول ۽ IPM`] },
+      sat: { h: `ᱛᱩᱛ ᱦᱟᱥᱟ ᱠᱷᱚᱱ ᱞᱩᱢᱟᱹᱝ ᱠᱷᱟᱹᱛᱟᱹᱨᱤ ᱫᱷᱟᱹᱵᱤᱡ: ᱥᱟᱱᱟᱢ ᱞᱩᱢᱟᱹᱝ ᱪᱟᱥ ᱫᱤᱥᱟᱹ`, m: [`ᱦᱟᱥᱟ ᱥᱟᱶᱛᱮ`, `ᱛᱩᱛ ᱨᱚᱦᱚᱭ`, `ᱥᱟᱠᱟᱢ ᱜᱩᱱ`, `ᱫᱟᱜ ᱥᱤᱧᱪᱟᱹᱣ`, `ᱥᱟᱨ ᱵᱮᱵᱚᱥᱛᱟ`, `ᱥᱟᱠᱟᱢ ᱦᱟᱞᱟᱝ`, `ᱛᱤᱡᱩ ᱚᱲᱟᱜ`, `ᱵᱤᱞᱤ ᱠᱷᱚᱡᱽ`, `ᱪᱟᱹᱠᱤ ᱟᱹᱥᱩᱞ`, `ᱢᱟᱨᱟᱝ ᱛᱤᱡᱩ`, `ᱠᱷᱟᱹᱛᱟᱹᱨᱤ ᱟᱨ ᱵᱟᱡᱟᱨ`, `ᱥᱟᱪᱟᱨᱦᱮ ᱟᱨ IPM`] },
+      brx: { h: `थाइख्लि हायाव रेसम खुस्रि: आबुं रेसम आबाद बिजाब`, m: [`हा सावस्रि`, `थाइख्लि गायनाय`, `बिलाइ गुन`, `दै होनाय`, `सार सामलायनाय`, `बिलाइ खानाय`, `एम्फौ न'`, `दाउदै बिनाय`, `चाकि फिसिनाय`, `गेदेर एम्फौ`, `खुस्रि आरो हाथाय`, `आबहावा आरो IPM`] },
+      id: { h: `Dari Tanah Murbei hingga Kokon Sutra: Panduan Lengkap Budidaya Ulat Sutra`, m: [`Kesehatan Tanah`, `Penanaman Murbei`, `Kualitas & Kuantitas Daun`, `Irigasi`, `Fertigasi`, `Panen Daun`, `Rumah Ulat`, `Pesanan Telur`, `Pemeliharaan Chawki`, `Ulat Dewasa`, `Kokonas & Pemasaran`, `Lingkungan & IPM`] },
+      si: { h: `මල්බෙරි පසේ සිට සේද කෝෂය දක්වා: සම්පූර්ණ සේද වගා මාර්ගෝපදේශය`, m: [`පාංශු සෞඛ්‍යය`, `මල්බෙරි වගාව`, `පත්‍ර ගුණාත්මකභාවය`, `වාරිමාර්ග`, `පොහොර යෙදීම`, `පත්‍ර නෙළීම`, `පණු ගෘහය`, `බිත්තර ඇණවුම`, `චව්කි පාලනය`, `මේරූ පණුවන්`, `කෝෂ හා අලෙවිය`, `පරිසරය හා IPM`] },
+      my: { h: `ပိုးစာမြေဆီလွှာမှ ပိုးအိမ်အထိ- ပိုးမွေးမြူရေး ပြည့်စုံသောလမ်းညွှန်`, m: [`မြေဆီလွှာကျန်းမာရေး`, `ပိုးစာစိုက်ပျိုးခြင်း`, `အရွက်အရည်အသွေး`, `ရေသွင်းခြင်း`, `မြေဩဇာကျွေးခြင်း`, `အရွက်ခူးဆွတ်ခြင်း`, `ပိုးမွေးအိမ်`, `ပိုးဥမှာယူခြင်း`, `ချော်ကီမွေးမြူခြင်း`, `ပိုးကောင်ကြီးမွေးမြူခြင်း`, `ပိုးအိမ်နှင့်ဈေးကွက်`, `ပတ်ဝန်းကျင်နှင့် IPM`] },
+      km: { h: `ពីដីដាំមនរហូតដល់សំបុកនាង៖ មគ្គុទ្ទេសក៍ចិញ្ចឹមដង្កូវនាងគ្រប់ជ្រុងជ្រោយ`, m: [`សុខភាពដី`, `ការដាំមន`, `គុណភាពស្លឹកមន`, `ប្រព័ន្ធស្រោចស្រព`, `ការដាក់ជី`, `ការបេះស្លឹកមន`, `រោងចិញ្ចឹមនាង`, `ការបញ្ជាទិញពង`, `ចិញ្ចឹមនាងតូច`, `ចិញ្ចឹមនាងធំ`, `ការធ្វើសំបុកនិងទីផ្សារ`, `បរិស្ថាននិងIPM`] },
+      uz: { h: `Tut tuprogʻidan ipak pillasigacha: ipakchilik boʻyicha toʻliq qoʻllanma`, m: [`Tuproq salomatligi`, `Tut ekish`, `Barg sifati va miqdori`, `Sugʻorish`, `Oʻgʻitlash`, `Barg yigʻish`, `Qurt xonasi`, `Urugʻ buyurtma`, `Yosh qurt boqish`, `Katta qurt boqish`, `Pilla oʻrash va bozor`, `Muhit va IPM`] },
+      fa: { h: `از خاک توتستان تا پیله ابریشم: راهنمای جامع نوغانداری`, m: [`سلامت خاک`, `کاشت توت`, `کیفیت و کمیت برگ`, `آبیاری`, `کودآبیاری`, `برداشت برگ`, `تلمبار پرورش`, `سفارش تخم نوغان`, `پرورش لارو جوان`, `پرورش لارو بالغ`, `تنیدن پیله و بازار`, `محیط و آفات`] },
+      ms: { h: `Dari Tanah Mulberi ke Kokun Sutera: Panduan Lengkap Serikultur`, m: [`Kesihatan Tanah`, `Penanaman Mulberi`, `Kualiti & Kuantiti Daun`, `Pengairan`, `Fertigasi`, `Tuai Daun`, `Rumah Ulat`, `Tempahan Telur`, `Ternakan Chawki`, `Ulat Dewasa`, `Kokun & Pemasaran`, `Persekitaran & IPM`] }
+    };
+
+    /* 66-Day Mulberry Crop Cycle (from F to F2.pdf Kannada schedule) */
+    var CROP_DAYS = [
+      { id: `d0`, cell: `D0`, type: `prep`, dayLabel: `ದಿನ 0`, title: `ಬುಡ ಕಟಾವು (30 cm ಎತ್ತರ)`, desc: `ಗಿಡಗಳನ್ನು ಭೂಮಟ್ಟದಿಂದ 30 ಸೆಂ.ಮೀ (1 ಅಡಿ) ಎತ್ತರದಲ್ಲಿ ಕತ್ತರಿಸಬೇಕು.` },
+      { id: `d1`, cell: `D1-2`, type: `prep`, dayLabel: `ದಿನ 1–2`, title: `ರೆಂಬೆ ಉಳಿಸುವಿಕೆ ಮತ್ತು ಸ್ವಚ್ಛತೆ`, desc: `ಪ್ರತಿ ಗಿಡಕ್ಕೆ 10–12 ಆರೋಗ್ಯಕರ ರೆಂಬೆ ಉಳಿಸಿ ಹಳೆಯ ಎಲೆಗಳನ್ನು ತೆಗೆದು ಸ್ವಚ್ಛಗೊಳಿಸಿ.` },
+      { id: `d3`, cell: `D3-6`, type: `prep`, dayLabel: `ದಿನ 3–6`, title: `ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರ (FYM) ಮಿಶ್ರಣ`, desc: `ಪ್ರತಿ ಎಕರೆಗೆ ವರ್ಷಕ್ಕೆ 2 ಬಾರಿ 4 ಮೆ.ಟನ್ (ಅಥವಾ 25 MT/ಹೆ./ವರ್ಷ) ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರ ಹಾಕಿ ಮಣ್ಣಿನಲ್ಲಿ ಮಿಶ್ರ ಮಾಡಿ.` },
+      { id: `d7`, cell: `D7`, type: `normal`, dayLabel: `ದಿನ 7`, title: `ಮೊದಲ ನೀರಾವರಿ`, desc: `ಗೊಬ್ಬರ ಮಿಶ್ರಣದ ನಂತರ ತೋಟಕ್ಕೆ ನೀರು ಹಾಯಿಸುವುದು.` },
+      { id: `d15`, cell: `D15`, type: `normal`, dayLabel: `ದಿನ 15`, title: `ಎರಡನೇ ನೀರಾವರಿ`, desc: `ಬೇರು ಮತ್ತು ಚಿಗುರು ಬೆಳವಣಿಗೆಗೆ ನೀರು ಹಾಯಿಸುವುದು.` },
+      { id: `d22`, cell: `D22`, type: `peak`, dayLabel: `ದಿನ 22`, title: `ರಸಗೊಬ್ಬರ (AS / SSP / MOP) ಪೂರೈಕೆ`, desc: `ಪ್ರತಿ ಎಕರೆಗೆ ಪ್ರತಿ ಬೆಳೆಗೆ: ಅಮೋನಿಯಂ ಸಲ್ಫೇಟ್ 140 ಕೆ.ಜಿ., ಸಿಂಗಲ್ ಸೂಪರ್ ಫಾಸ್ಫೇಟ್ 70 ಕೆ.ಜಿ., ಮ್ಯುರೈಟ್ ಆಫ್ ಪೊಟ್ಯಾಷ್ 19 ಕೆ.ಜಿ. ಮಣ್ಣಿನಲ್ಲಿ ಕೊಡಬೇಕು.` },
+      { id: `d23`, cell: `D23`, type: `normal`, dayLabel: `ದಿನ 23`, title: `ನೀರು & ಕೀಟ ನಿಯಂತ್ರಣ`, desc: `ನೀರು ಹಾಯಿಸಿ; ಕೀಟ ಬಾಧೆ ಇದ್ದಲ್ಲಿ 0.2% DDVP (ಸುರಕ್ಷತಾ ಅವಧಿ ಪಾಲಿಸಿ) ಸಿಂಪಡಿಸುವುದು.` },
+      { id: `d25`, cell: `D25`, type: `peak`, dayLabel: `ದಿನ 25`, title: `ಮೊದಲ ಎಲೆ ಸಿಂಪರಣೆ (ಸಸ್ಯ ಸಂವರ್ಧಕ)`, desc: `2.5 ಮಿ.ಲೀ/ಲೀಟರ್ ನೀರಿನಲ್ಲಿ ಸೆರಿಬೂಸ್ಟ್, ಹರಿತ್ ಅಥವಾ ಪೋಷಣ್ ಬೆರೆಸಿ ಸಿಂಪಡಿಸಿ (ಅಥವಾ 1% ZnSO₄ / 0.5% FeSO₄).` },
+      { id: `d28`, cell: `D28`, type: `prep`, dayLabel: `ದಿನ 28`, title: `ಸಣ್ಣ ರೆಂಬೆ ತೆಗೆಯುವುದು`, desc: `ಕೆಳಗಿನ ಅನಗತ್ಯ ಸಣ್ಣ ರೆಂಬೆಗಳನ್ನು ತೆಗೆದು ಮೇಲ್ಭಾಗದ ಸೊಪ್ಪಿಗೆ ಪೋಷಕಾಂಶ ಒದಗಿಸಿ.` },
+      { id: `d32`, cell: `D32`, type: `peak`, dayLabel: `ದಿನ 32`, title: `ಎರಡನೇ ಎಲೆ ಸಿಂಪರಣೆ`, desc: `2.5 ಮಿ.ಲೀ/ಲೀಟರ್ ನೀರಿನಲ್ಲಿ ಸಸ್ಯ ಸಂವರ್ಧಕ (ಸೆರಿಬೂಸ್ಟ್ / ಹರಿತ್ / ಪೋಷಣ್) ಮರು ಸಿಂಪರಣೆ.` },
+      { id: `d45`, cell: `D45`, type: `prep`, dayLabel: `ದಿನ 45`, title: `CRC ಯಲ್ಲಿ ಚಾಕಿ ಕಟ್ಟುವುದು`, desc: `ಚಾಕಿ ಸಾಕಾಣಿಕೆ ಕೇಂದ್ರದಲ್ಲಿ (CRC) 1ನೇ ಜ್ವರದಿಂದ ಚಾಕಿ ಹುಳು ಸಾಕಾಣಿಕೆ ಆರಂಭ.` },
+      { id: `d53`, cell: `D53-54`, type: `peak`, dayLabel: `ದಿನ 53–54`, title: `2ನೇ ಜ್ವರದ ಹುಳುಗಳ ಆಗಮನ`, desc: `ಚಾಕಿ ಕೇಂದ್ರದಿಂದ ಎರಡನೇ ಜ್ವರದ ಹುಳುಗಳನ್ನು ರೈತರ ತೋಟದ ಸಾಕಾಣಿಕೆ ಮನೆಗೆ ತಂದು ಪ್ರೌಢ ಸಾಕಾಣಿಕೆ ಆರಂಭಿಸುವುದು.` },
+      { id: `d66`, cell: `D59–66`, type: `normal`, dayLabel: `ದಿನ 59–66`, title: `ಕೊನೆಯ ಹಂತದ ನೀರಾವರಿ & ಕಟಾವು`, desc: `59 ಮತ್ತು 66ನೇ ದಿನ ನೀರು ಹಾಯಿಸಿ ತಾಜಾ ಹಾಗೂ ರಸಭರಿತ ಎಲೆಗಳನ್ನು 5ನೇ ಹಂತದ ಹುಳುಗಳಿಗೆ ನೀಡುವುದು.` }
+    ];
+
+    /* Diagnostics Data (4 Silkworm Diseases + 6 Mulberry Pests & Diseases) */
+    var DIAGNOSTICS = [
+      {
+        cat: `disease`,
+        badge: `ಹುಳು ರೋಗ · ವೈರಸ್`,
+        title: `ಗ್ರಾಸರಿ (Grasserie / Nuclear Polyhedrosis)`,
+        agent: `Bombyx mori nucleopolyhedrovirus (BmNPV)`,
+        symptoms: `ಚರ್ಮ ಊದಿಕೊಂಡು ಹೊಳೆಯುತ್ತದೆ, ಹುಳು ಆಲಸ್ಯಗೊಳ್ಳುತ್ತದೆ; ದೇಹ ಸುಲಭವಾಗಿ ಒಡೆದು ಬಿಳಿ ಹಾಲಿನಂತಹ ರಕ್ತ (Hemolymph) ಹೊರಬರುತ್ತದೆ.`,
+        control: `ಬಾಯಿಯ ಮೂಲಕ ಕಲುಷಿತ ಎಲೆಗಳಿಂದ ಹರಡುತ್ತದೆ. ರೋಗಗ್ರಸ್ತ ಹುಳುಗಳನ್ನು ತಕ್ಷಣ ತೆಗೆದು ಸುಣ್ಣದ ಡಬ್ಬಿಯಲ್ಲಿ ಹಾಕಿ ನಾಶಪಡಿಸಿ; 2% ಫಾರ್ಮಲಿನ್ / 5% ಬ್ಲೀಚಿಂಗ್ ನಿಂದ ಮನೆ ಶುಚಿಗೊಳಿಸಿ.`
+      },
+      {
+        cat: `disease`,
+        badge: `ಹುಳು ರೋಗ · ಬ್ಯಾಕ್ಟೀರಿಯಾ/ವೈರಸ್`,
+        title: `ಫ್ಲಾಚೆರಿ (Flacherie)`,
+        agent: `Serratia / Bacillus spp. ಮತ್ತು BmIFV ವೈರಸ್`,
+        symptoms: `ಹುಳುಗಳು ಮೃದುವಾಗಿ, ಕಪ್ಪು ಬಣ್ಣಕ್ಕೆ ತಿರುಗಿ ಹಸಿವು ಕಳೆದುಕೊಳ್ಳುತ್ತವೆ; ವಾಂತಿ, ಭೇದಿ ಮತ್ತು ಹೆಚ್ಚಿನ ಸಾವು ಕಂಡುಬರುತ್ತದೆ.`,
+        control: `ತಾಪಮಾನ-ಆರ್ದ್ರತೆ ಒತ್ತಡ ಮತ್ತು ಕೊಳಕು ಎಲೆಗಳು ಪ್ರಮುಖ ಕಾರಣ. ಗುಣಮಟ್ಟದ ತಾಜಾ ಎಲೆ, ಸರಿಯಾದ ಗಾಳಿಯಾಡುವಿಕೆ ಮತ್ತು ಹಾಸಿಗೆ ಸ್ವಚ್ಛತೆ ಕಾಪಾಡಿ.`
+      },
+      {
+        cat: `disease`,
+        badge: `ಹುಳು ರೋಗ · ಶಿಲೀಂಧ್ರ`,
+        title: `ಬಿಳಿ ಮಸ್ಕಾರ್ಡೈನ್ (White Muscardine)`,
+        agent: `Beauveria bassiana (ಶಿಲೀಂಧ್ರ)`,
+        symptoms: `ಹುಳು ಹಸಿವು ಕಳೆದುಕೊಂಡು ಸತ್ತ ನಂತರ ದೇಹ ಗಟ್ಟಿಯಾಗಿ ಮಮ್ಮಿಯಾಗುತ್ತದೆ; ತೇವಾಂಶ ಹೆಚ್ಚಿದ್ದಾಗ ದೇಹದ ಮೇಲೆ ಬಿಳಿ ಬೂಷ್ಟು ಬೆಳೆಯುತ್ತದೆ.`,
+        control: `ಕಡಿಮೆ ತಾಪಮಾನ ಮತ್ತು ಅಧಿಕ ಆರ್ದ್ರತೆ ತಪ್ಪಿಸಿ. ಹಾಸಿಗೆಯನ್ನು ತೆಳ್ಳಗೆ ಮತ್ತು ಒಣದಾಗಿ ಇಡಿ; ಮಮ್ಮಿಯಾಗುವ ಮುನ್ನವೇ ರೋಗಪೀಡಿತ ಹುಳು ತೆಗೆದು ಸುಟ್ಟು/ಹೂತುಹಾಕಿ.`
+      },
+      {
+        cat: `disease`,
+        badge: `ಹುಳು ರೋಗ · ಪ್ರೊಟೊಜೋವಾ`,
+        title: `ಪೆಬ್ರೈನ್ (Pebrine)`,
+        agent: `Nosema bombycis`,
+        symptoms: `ಹುಳುಗಳ ಬೆಳವಣಿಗೆಯಲ್ಲಿ ಏರುಪೇರು, ನಿಧಾನಗತಿ, ಕಳಪೆ ಹಸಿವು; ದೇಹದ ಮೇಲೆ ಕಪ್ಪು ಮೆಣಸಿನ ಕಾಳಿನಂತಹ ಚುಕ್ಕೆಗಳು.`,
+        control: `ತಾಯಿ ಚಿಟ್ಟೆಯಿಂದ ಮೊಟ್ಟೆಗೆ (Transovarial) ಹಾಗೂ ಬಾಯಿಯ ಮೂಲಕ ಹರಡುತ್ತದೆ. ಕೇವಲ ಪ್ರಮಾಣೀಕೃತ ರೋಗಮುಕ್ತ ಮೊಟ್ಟೆ ಗುಂಪುಗಳನ್ನು (DFLs) ಬಳಸಿ, ಒಡೆಯದ ಮೊಟ್ಟೆ ಪರೀಕ್ಷಿಸಿ.`
+      },
+      {
+        cat: `pest`,
+        badge: `ಹಿಪ್ಪುನೇರಳೆ ಕೀಟ`,
+        title: `ಥ್ರಿಪ್ಸ್ (Thrips)`,
+        agent: `Pseudodendrothrips mori`,
+        symptoms: `ಎಲೆಗಳ ಕೆಳಭಾಗದಿಂದ ರಸ ಹೀರುವುದರಿಂದ ಎಲೆಗಳು ಸುಕ್ಕುಗಟ್ಟಿ ಬೆಳ್ಳಿಯಂತೆ ಹೊಳೆಯುತ್ತವೆ ಮತ್ತು ಪೋಷಕಾಂಶ ನಷ್ಟವಾಗುತ್ತದೆ.`,
+        control: `ಸ್ಪ್ರಿಂಕ್ಲರ್ ನೀರಾವರಿಯಿಂದ ಮೊಟ್ಟೆ-ಕೀಟ ತೊಳೆಯಿರಿ; ಕಟಾವಾದ 15 ದಿನಕ್ಕೆ 0.1% ರೋಗರ್ (3 ಮಿ.ಲೀ/ಲೀ., ಸುರಕ್ಷತಾ ಅವಧಿ 20 ದಿನ) ಸಿಂಪಡಿಸಿ; ಪ್ರತಿ ಎಕರೆಗೆ 500 Scymnus coccivora ಜೀರುಂಡೆ ಬಿಡಿ.`
+      },
+      {
+        cat: `pest`,
+        badge: `ಹಿಪ್ಪುನೇರಳೆ ಕೀಟ`,
+        title: `ತುಕ್ರಾ (Mealybug / Tukra)`,
+        agent: `Maconellicoccus hirsutus`,
+        symptoms: `ಕುಡಿ ಭಾಗದ ಎಲೆಗಳು ಮುದುರಿ ಗಂಟುಗಟ್ಟುತ್ತವೆ (Tukra); ಸೊಪ್ಪಿನ ಇಳುವರಿ ಮತ್ತು ಪೋಷಕಾಂಶ ಭಾರಿ ಪ್ರಮಾಣದಲ್ಲಿ ಕುಸಿಯುತ್ತದೆ.`,
+        control: `ತೋಟದ ಹತ್ತಿರ ಬೆಂಡೆ, ದಾಸವಾಳ, ಸೀಬೆ ಪರ್ಯಾಯ ಸಸ್ಯಗಳನ್ನು ಬೆಳೆಯಬೇಡಿ. ಸೋಂಕಿತ ಕುಡಿ ಕತ್ತರಿಸಿ ಸುಡಿ; ನರ್ಸರಿಯಲ್ಲಿ 0.1% DDVP ಸಿಂಪಡಿಸಿ.`
+      },
+      {
+        cat: `pest`,
+        badge: `ಹಿಪ್ಪುನೇರಳೆ ಕೀಟ`,
+        title: `ಬಿಳಿ ನೊಣ (Whitefly)`,
+        agent: `Dialeuropora decempuncta`,
+        symptoms: `ಎಲೆ ಮುಟ್ಟಿದಾಗ ಹಿಟ್ಟಿನಂತಹ ಬಿಳಿ ರೆಕ್ಕೆ ನೊಣಗಳು ಹಾರುತ್ತವೆ; ಮೈಸೂರು, ಮಂಡ್ಯ ಮತ್ತು ಕೇರಳ ನೀರಾವರಿ ಪ್ರದೇಶದಲ್ಲಿ ತೀವ್ರ ಬಾಧೆ.`,
+        control: `ತೋಟ ಸ್ವಚ್ಛತೆ, ಸೂಕ್ತ ಗಿಡದ ಅಂತರ ಮತ್ತು ಶಿಫಾರಸು ಮಾಡಿದ ಸಮಗ್ರ ಕೀಟ ನಿಯಂತ್ರಣ ಕ್ರಮ ಅನುಸರಿಸಿ.`
+      },
+      {
+        cat: `pest`,
+        badge: `ಹಿಪ್ಪುನೇರಳೆ ರೋಗ`,
+        title: `ಬೂದಿ ರೋಗ (Powdery Mildew)`,
+        agent: `Phyllactinia corylea`,
+        symptoms: `ಮಳೆ ಮತ್ತು ಚಳಿಗಾಲದಲ್ಲಿ ಎಲೆಗಳ ಕೆಳಭಾಗದಲ್ಲಿ ಬಿಳಿ ಪುಡಿಯಂತಹ ಪದರ ಕಾಣಿಸಿಕೊಂಡು ಎಲೆ ಹಳದಿಯಾಗುತ್ತದೆ.`,
+        control: `ಹೆಚ್ಚಿನ ಅಂತರದಲ್ಲಿ ನಾಟಿ, ಸಕಾಲಿಕ ಸೊಪ್ಪು ಕಟಾವು, ಮತ್ತು 0.2% ಬಾವಿಸ್ಟಿನ್ ಅಥವಾ ಗಂಧಕದ ಪುಡಿ ಬಳಸಿ (ಸುರಕ್ಷತಾ ಅವಧಿ ಗಮನಿಸಿ).`
+      },
+      {
+        cat: `pest`,
+        badge: `ಹಿಪ್ಪುನೇರಳೆ ರೋಗ`,
+        title: `ಶಿಲೀಂಧ್ರ ಮತ್ತು ಬ್ಯಾಕ್ಟೀರಿಯಾ ಎಲೆ ಕರಗು (Leaf Blight)`,
+        agent: `Alternaria alternata / Pseudomonas syringae pv. mori`,
+        symptoms: `ಬೇಸಿಗೆ-ಮಳೆಗಾಲದಲ್ಲಿ ಕಂದು ಮತ್ತು ಕಪ್ಪು ಮಚ್ಚೆಗಳು ಕಾಣಿಸಿ ಎಲೆಗಳು ಉದುರುತ್ತವೆ.`,
+        control: `ವಿಶಾಲ ನಾಟಿ ಅಂತರ ಕಾಪಾಡಿ; 0.2% ಡೈಥೇನ್ ಎಂ-45 ಅಥವಾ 0.2% ಸ್ಟ್ರೆಪ್ಟೋಮೈಸಿನ್ ಸಿಂಪಡಿಸಿ.`
+      },
+      {
+        cat: `pest`,
+        badge: `ಮಣ್ಣಿನ ರೋಗ`,
+        title: `ಬೇರು ಕೊಳೆ ರೋಗ (Root Rot)`,
+        agent: `Fusarium / Rhizoctonia spp.`,
+        symptoms: `ಗಿಡಗಳು ಹಠಾತ್ ಬಾಡಿ ಒಣಗುತ್ತವೆ; ಬೇರಿನ ತೊಗಟೆ ಕೊಳೆತು ಕಪ್ಪಾಗುತ್ತದೆ.`,
+        control: `ಬೇಸಿಗೆ ಆಳ ಉಳುಮೆ, ಪೀಡಿತ ಗಿಡ ಸುಡುವುದು, 0.1% ಕಾರ್ಬೆಂಡಜಿಮ್ ಡ್ರೆಂಚಿಂಗ್ ಹಾಗೂ Trichoderma + Pseudomonas + FYM (100 ಗ್ರಾಂ/ಗಿಡ) ಜೈವಿಕ ಚಿಕಿತ್ಸೆ.`
+      }
+    ];
+
+    var CHECKLIST_ITEMS = [
+      `2% ಫಾರ್ಮಲಿನ್ ಅಥವಾ 5% ಬ್ಲೀಚಿಂಗ್ ಪೌಡರ್ ದ್ರಾವಣದಿಂದ ಸಾಕಾಣಿಕೆ ಮನೆ ಮತ್ತು ಸಲಕರಣೆಗಳ ಸೋಂಕು ನಿವಾರಣೆ`,
+      `ಬ್ರಶಿಂಗ್‌ಗೆ 2 ದಿನ ಮುಂಚೆ ಮನೆ ಸುತ್ತ 5% ಬ್ಲೀಚಿಂಗ್ + ಸುಣ್ಣ ಪುಡಿ ಧೂಳೀಕರಣ`,
+      `ಕಿಟಕಿ ಮತ್ತು ವೆಂಟಿಲೇಟರ್‌ಗಳಿಗೆ ಊಜಿ ನೊಣ ನಿರೋಧಕ ನೈಲಾನ್ ಮೆಶ್ ಪರಿಶೀಲನೆ`,
+      `ಮುಂಗೋಣೆ (Ante-chamber) ಮತ್ತು ಕಾರ್ಮಿಕರ ಕೈ-ಕಾಲು ಸ್ವಚ್ಛತಾ ವ್ಯವಸ್ಥೆ ಸಿದ್ಧತೆ`,
+      `ಸೊಪ್ಪು ಕಟಾವು ಬಿದಿರು ಬುಟ್ಟಿಗಳು ಮತ್ತು ಒದ್ದೆ ಗೋಣಿ ಬಟ್ಟೆ ಶುಚಿಗೊಳಿಸುವಿಕೆ`,
+      `ಚಾಕಿ ತೋಟದಿಂದ 75–80% ತೇವಾಂಶದ ತಾಜಾ ಎಲೆಗಳು ಮತ್ತು ಮಣ್ಣಿನ pH/ನೀರಿನ ಲಭ್ಯತೆ ದೃಢೀಕರಣ`
+    ];
+
+    /* ============================================================
+       2. APP STATE & PERSISTENCE (notebookAppApi)
+       ============================================================ */
+    var appState = {
+      lang: `kn`,
+      region: `all`,
+      selectedDayId: `d22`,
+      climateBp: `dry`,
+      diagFilter: `all`,
+      planner: {
+        unit: `acre`,
+        area: 1,
+        system: `paired`,
+        dfls: 100,
+        climate: `dry`
+      },
+      checked: {}
+    };
+
+    var npkChartInstance = null;
+
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          /* Ignore transient host save error */
+        }
+      }
+    }
+
+    async function loadState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          var saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.lang) appState.lang = saved.lang;
+            if (saved.region) appState.region = saved.region;
+            if (saved.selectedDayId) appState.selectedDayId = saved.selectedDayId;
+            if (saved.climateBp) appState.climateBp = saved.climateBp;
+            if (saved.diagFilter) appState.diagFilter = saved.diagFilter;
+            if (saved.planner && typeof saved.planner === `object`) {
+              appState.planner.unit = saved.planner.unit || `acre`;
+              appState.planner.area = Number(saved.planner.area) || 1;
+              appState.planner.system = saved.planner.system || `paired`;
+              appState.planner.dfls = Number(saved.planner.dfls) || 100;
+              appState.planner.climate = saved.planner.climate || `dry`;
+            }
+            if (saved.checked && typeof saved.checked === `object`) {
+              appState.checked = saved.checked;
+            }
+          }
+        } catch (e) {
+          /* Ignore read error and use defaults */
+        }
+      }
+    }
+
+    /* ============================================================
+       3. UNIFIED LANGUAGE TOGGLE ENGINE (ALL INDIAN + ASIAN)
+       ============================================================ */
+    function getLangMeta(code) {
+      for (var i = 0; i < LANGUAGES.length; i++) {
+        if (LANGUAGES[i].code === code) return LANGUAGES[i];
+      }
+      return LANGUAGES[0];
+    }
+
+    function getPack(code) {
+      if (I18N[code]) return I18N[code];
+      var base = I18N.en;
+      var extra = EXTRA_PACKS[code];
+      if (!extra) return base;
+      var merged = {};
+      for (var k in base) {
+        if (Object.prototype.hasOwnProperty.call(base, k)) {
+          merged[k] = base[k];
+        }
+      }
+      var meta = getLangMeta(code);
+      merged.heroTitle = extra.h;
+      merged.mods = extra.m;
+      merged.t1 = `1. ` + extra.m[0];
+      merged.t2 = `2. ` + extra.m[1];
+      merged.t3 = `3. ` + extra.m[2];
+      merged.t4 = `4 & 5. ` + extra.m[3] + ` / ` + extra.m[4];
+      merged.t6 = `6. ` + extra.m[5];
+      merged.t7 = `7. ` + extra.m[6];
+      merged.t8 = `8–10. ` + extra.m[7] + ` · ` + extra.m[8] + ` · ` + extra.m[9];
+      merged.t11 = `11. ` + extra.m[10];
+      merged.t12 = `12. ` + extra.m[11];
+      merged.langNote = meta.native + ` (` + meta.en + `) — ` + base.langNote;
+      return merged;
+    }
+
+    function populateLanguageSelector() {
+      var sel = document.getElementById(`lang-select`);
+      if (!sel) return;
+      sel.innerHTML = ``;
+
+      var showIndia = appState.region === `all` || appState.region === `india`;
+      var showAsia = appState.region === `all` || appState.region === `asia`;
+
+      if (showIndia) {
+        var grpIn = document.createElement(`optgroup`);
+        grpIn.label = `ಭಾರತೀಯ ಭಾಷೆಗಳು · Indian Languages (23)`;
+        for (var i = 0; i < LANGUAGES.length; i++) {
+          if (LANGUAGES[i].region === `india`) {
+            var opt = document.createElement(`option`);
+            opt.value = LANGUAGES[i].code;
+            opt.textContent = LANGUAGES[i].native + ` — ` + LANGUAGES[i].en;
+            grpIn.appendChild(opt);
+          }
+        }
+        sel.appendChild(grpIn);
+      }
+
+      if (showAsia) {
+        var grpAs = document.createElement(`optgroup`);
+        grpAs.label = `ಏಷ್ಯನ್ ಭಾಷೆಗಳು · Asian & Global Languages (12)`;
+        for (var j = 0; j < LANGUAGES.length; j++) {
+          if (LANGUAGES[j].region === `asia`) {
+            var opt2 = document.createElement(`option`);
+            opt2.value = LANGUAGES[j].code;
+            opt2.textContent = LANGUAGES[j].native + ` — ` + LANGUAGES[j].en;
+            grpAs.appendChild(opt2);
+          }
+        }
+        sel.appendChild(grpAs);
+      }
+
+      sel.value = appState.lang;
+      if (sel.value !== appState.lang && sel.options.length > 0) {
+        sel.selectedIndex = 0;
+      }
+
+      var pillsEl = document.getElementById(`quick-lang-pills`);
+      if (pillsEl) {
+        pillsEl.innerHTML = ``;
+        for (var q = 0; q < QUICK_LANGS.length; q++) {
+          var meta = getLangMeta(QUICK_LANGS[q]);
+          if (appState.region !== `all` && meta.region !== appState.region) continue;
+          var btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `lang-pill` + (meta.code === appState.lang ? ` is-active` : ``);
+          btn.textContent = meta.native;
+          btn.setAttribute(`data-lang`, meta.code);
+          btn.onclick = (function(c) {
+            return function() { setLanguage(c); };
+          })(meta.code);
+          pillsEl.appendChild(btn);
+        }
+      }
+    }
+
+    function setRegionFilter(region) {
+      appState.region = region;
+      var btns = [
+        { id: `reg-all`, val: `all` },
+        { id: `reg-india`, val: `india` },
+        { id: `reg-asia`, val: `asia` }
+      ];
+      for (var i = 0; i < btns.length; i++) {
+        var el = document.getElementById(btns[i].id);
+        if (el) el.setAttribute(`aria-pressed`, region === btns[i].val ? `true` : `false`);
+      }
+      populateLanguageSelector();
+      saveState();
+    }
+
+    function setText(id, val) {
+      var el = document.getElementById(id);
+      if (el && val !== undefined) el.textContent = val;
+    }
+
+    function applyTranslations() {
+      var meta = getLangMeta(appState.lang);
+      document.documentElement.lang = meta.code;
+      document.documentElement.dir = meta.dir;
+
+      var p = getPack(appState.lang);
+      setText(`ui-kicker`, p.kicker);
+      setText(`ui-hero-title`, p.heroTitle);
+      setText(`ui-hero-lede`, p.heroLede);
+      setText(`ui-lang-heading`, p.langHeading);
+      setText(`ui-lang-label`, p.langLabel);
+      setText(`reg-all`, p.regAll);
+      setText(`reg-india`, p.regIndia);
+      setText(`reg-asia`, p.regAsia);
+      setText(`ui-index-title`, p.indexTitle);
+      setText(`ui-kpi1-label`, p.kpi1Label);
+      setText(`ui-kpi1-val`, p.kpi1Val);
+      setText(`ui-kpi1-cap`, p.kpi1Cap);
+      setText(`ui-kpi2-label`, p.kpi2Label);
+      setText(`ui-kpi2-cap`, p.kpi2Cap);
+      setText(`ui-kpi3-label`, p.kpi3Label);
+      setText(`ui-kpi3-cap`, p.kpi3Cap);
+      setText(`ui-kpi4-label`, p.kpi4Label);
+      setText(`ui-kpi4-cap`, p.kpi4Cap);
+      setText(`ui-title-1`, p.t1);
+      setText(`ui-title-2`, p.t2);
+      setText(`ui-title-3`, p.t3);
+      setText(`ui-title-4`, p.t4);
+      setText(`ui-title-6`, p.t6);
+      setText(`ui-title-7`, p.t7);
+      setText(`ui-title-8`, p.t8);
+      setText(`ui-title-11`, p.t11);
+      setText(`ui-title-12`, p.t12);
+      setText(`ui-title-plan`, p.planTitle);
+      setText(`ui-btn-export`, p.btnExport);
+      setText(`ui-btn-reset`, p.btnReset);
+      setText(`ui-check-title`, p.checkTitle);
+      setText(`ui-lbl-unit`, p.lblUnit);
+      setText(`ui-lbl-area`, p.lblArea);
+      setText(`ui-lbl-sys`, p.lblSys);
+      setText(`ui-lbl-dfl`, p.lblDfl);
+      setText(`ui-lbl-climate`, p.lblClimate);
+      setText(`ui-out-leaf-lbl`, p.outLeaf);
+      setText(`ui-out-area-lbl`, p.outArea);
+      setText(`ui-out-mount-lbl`, p.outMount);
+      setText(`ui-out-plants-lbl`, p.outPlants);
+      setText(`ui-out-npk-lbl`, p.outNpk);
+      setText(`ui-out-dis-lbl`, p.outDis);
+      setText(`ui-lang-note`, p.langNote);
+
+      renderModuleNav(p.mods);
+      populateLanguageSelector();
+    }
+
+    function setLanguage(code) {
+      appState.lang = code;
+      applyTranslations();
+      saveState();
+    }
+
+    /* ============================================================
+       4. NAVIGATION & INTERACTIVE SECTIONS
+       ============================================================ */
+    var MODULE_TARGETS = [
+      `sec-1`, `sec-2`, `sec-3`, `sec-4`,
+      `sec-4`, `sec-6`, `sec-7`, `sec-8`,
+      `sec-8`, `sec-8`, `sec-11`, `sec-12`
+    ];
+
+    function renderModuleNav(mods) {
+      var grid = document.getElementById(`module-nav-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+      for (var i = 0; i < mods.length; i++) {
+        var btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `module-jump-btn`;
+        var num = document.createElement(`span`);
+        num.className = `num-badge`;
+        num.textContent = (i < 9 ? `0` : ``) + (i + 1);
+        var txt = document.createElement(`span`);
+        txt.textContent = mods[i];
+        btn.appendChild(num);
+        btn.appendChild(txt);
+        btn.onclick = (function(targetId) {
+          return function() { jumpToSection(targetId); };
+        })(MODULE_TARGETS[i]);
+        grid.appendChild(btn);
+      }
+    }
+
+    function jumpToSection(id) {
+      var el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    /* 66-Day Almanac Strip */
+    function renderCycleStrip() {
+      var container = document.getElementById(`cycle-cells`);
+      if (!container) return;
+      container.innerHTML = ``;
+      var selectedItem = CROP_DAYS[0];
+      for (var i = 0; i < CROP_DAYS.length; i++) {
+        var d = CROP_DAYS[i];
+        var btn = document.createElement(`button`);
+        btn.type = `button`;
+        var cls = `season-cell`;
+        if (d.type === `prep`) cls += ` is-prep`;
+        if (d.type === `peak`) cls += ` is-peak`;
+        if (d.id === appState.selectedDayId) {
+          cls += ` is-selected`;
+          selectedItem = d;
+        }
+        btn.className = cls;
+        btn.textContent = d.cell;
+        btn.onclick = (function(dayId) {
+          return function() { selectCropDay(dayId); };
+        })(d.id);
+        container.appendChild(btn);
+      }
+      setText(`day-pill-lg`, selectedItem.dayLabel);
+      setText(`day-action-title`, selectedItem.title);
+      setText(`day-action-desc`, selectedItem.desc);
+    }
+
+    function selectCropDay(dayId) {
+      appState.selectedDayId = dayId;
+      renderCycleStrip();
+      saveState();
+    }
+
+    /* Climate Blueprint SVG Toggle */
+    function setClimateBlueprint(mode) {
+      appState.climateBp = mode;
+      var bDry = document.getElementById(`bp-dry`);
+      var bHum = document.getElementById(`bp-humid`);
+      if (bDry) bDry.setAttribute(`aria-pressed`, mode === `dry` ? `true` : `false`);
+      if (bHum) bHum.setAttribute(`aria-pressed`, mode === `humid` ? `true` : `false`);
+
+      var badge = document.getElementById(`svg-climate-badge`);
+      if (badge) {
+        badge.textContent = mode === `dry`
+          ? `ಚಾವಣಿ ಸ್ಪ್ರಿಂಕ್ಲರ್ ಕೂಲಿಂಗ್ · ಹಾಸಿಗೆ: 100 m² (1000 sq.ft / 100 DFLs)`
+          : `ಗಾಳಿಯಾಡುವ ಜಾಲಿ ಗೋಡೆ · ಹಾಸಿಗೆ: 120 m² (1200 sq.ft / 100 DFLs)`;
+      }
+      saveState();
+    }
+
+    /* Diagnostics Grid */
+    function renderDiagnostics() {
+      var grid = document.getElementById(`diagnostics-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+      for (var i = 0; i < DIAGNOSTICS.length; i++) {
+        var item = DIAGNOSTICS[i];
+        if (appState.diagFilter !== `all` && item.cat !== appState.diagFilter) continue;
+        var card = document.createElement(`article`);
+        card.className = `diag-card`;
+
+        var badge = document.createElement(`span`);
+        badge.className = `diag-badge ` + (item.cat === `disease` ? `is-disease` : `is-pest`);
+        badge.textContent = item.badge;
+
+        var title = document.createElement(`h3`);
+        title.className = `card-title`;
+        title.textContent = item.title;
+
+        var agent = document.createElement(`p`);
+        agent.className = `kpi-label`;
+        agent.textContent = item.agent;
+
+        var sym = document.createElement(`p`);
+        sym.className = `card-text`;
+        sym.innerHTML = `<strong>ಲಕ್ಷಣಗಳು:</strong> ` + item.symptoms;
+
+        var ctrl = document.createElement(`p`);
+        ctrl.className = `card-text`;
+        ctrl.style.marginBottom = `0`;
+        ctrl.innerHTML = `<strong>ನಿರ್ವಹಣೆ:</strong> ` + item.control;
+
+        card.appendChild(badge);
+        card.appendChild(title);
+        card.appendChild(agent);
+        card.appendChild(sym);
+        card.appendChild(ctrl);
+        grid.appendChild(card);
+      }
+    }
+
+    function filterDiagnostics(flt) {
+      appState.diagFilter = flt;
+      var btns = [
+        { id: `flt-all`, val: `all` },
+        { id: `flt-disease`, val: `disease` },
+        { id: `flt-pest`, val: `pest` }
+      ];
+      for (var i = 0; i < btns.length; i++) {
+        var el = document.getElementById(btns[i].id);
+        if (el) el.setAttribute(`aria-pressed`, flt === btns[i].val ? `true` : `false`);
+      }
+      renderDiagnostics();
+      saveState();
+    }
+
+    /* ============================================================
+       5. INTERACTIVE FIELD PLANNER & CHECKLIST
+       ============================================================ */
+    var SYSTEM_SPECS = {
+      paired: { n: 350, p: 140, k: 140, plantsPerHa: 13887, fymPerHa: 25 },
+      irrigated: { n: 300, p: 120, k: 120, plantsPerHa: 17360, fymPerHa: 25 },
+      alkaline: { n: 350, p: 150, k: 150, plantsPerHa: 13887, fymPerHa: 25 },
+      rainfed: { n: 100, p: 50, k: 50, plantsPerHa: 12345, fymPerHa: 20 }
+    };
+
+    function updatePlannerOutputs() {
+      var p = appState.planner;
+      var ha = p.unit === `acre` ? p.area * 0.4047 : p.area;
+      var spec = SYSTEM_SPECS[p.system] || SYSTEM_SPECS.paired;
+
+      var leafKg = Math.round(p.dfls * 15);
+      var cocoonKg = Math.round(leafKg / 30);
+      var worms = p.dfls * 500;
+      var bedM2 = Math.round((p.dfls / 100) * (p.climate === `humid` ? 120 : 100));
+      var bedSqft = Math.round((p.dfls / 100) * (p.climate === `humid` ? 1200 : 1000));
+      var mountages = Math.ceil(worms / (75 * 23.25)); /* 1.8m x 1.2m = ~23.25 sq.ft @ 75 larvae/sq.ft */
+
+      var plants = Math.round(ha * spec.plantsPerHa);
+      var fymMt = (ha * spec.fymPerHa).toFixed(1);
+      var nKg = Math.round(ha * spec.n);
+      var pKg = Math.round(ha * spec.p);
+      var kKg = Math.round(ha * spec.k);
+
+      var disLitres = Math.max(100, Math.round(bedM2 * 2));
+      var bpKg = ((disLitres * 20) / 1000).toFixed(1);
+      var slKg = ((disLitres * 3) / 1000).toFixed(2);
+
+      setText(`out-leaf`, leafKg.toLocaleString() + ` kg`);
+      setText(`out-cocoon`, `ನಿರೀಕ್ಷಿತ ಗೂಡು: ~` + cocoonKg.toLocaleString() + ` kg`);
+      setText(`out-bed`, bedM2.toLocaleString() + ` m²`);
+      setText(`out-bed-sqft`, bedSqft.toLocaleString() + ` ಚ.ಅಡಿ (` + worms.toLocaleString() + ` ಹುಳುಗಳು)`);
+      setText(`out-mountages`, mountages.toLocaleString());
+      setText(`out-plants`, plants.toLocaleString());
+      setText(`out-fym`, `ವಾರ್ಷಿಕ FYM: ` + fymMt + ` MT`);
+      setText(`out-npk`, nKg + ` : ` + pKg + ` : ` + kKg + ` kg`);
+      setText(`out-disinfectant`, bpKg + ` kg BP + ` + slKg + ` kg ಸುಣ್ಣ (` + disLitres + ` L)`);
+      setText(`ui-out-dis-lbl`, `5% ಬ್ಲೀಚಿಂಗ್ ಪೌಡರ್ ದ್ರಾವಣ (` + disLitres + ` L)`);
+    }
+
+    function syncPlannerInputsToDOM() {
+      var u = document.getElementById(`calc-unit`);
+      var aS = document.getElementById(`calc-area-slider`);
+      var aN = document.getElementById(`calc-area-num`);
+      var s = document.getElementById(`calc-system`);
+      var dS = document.getElementById(`calc-dfl-slider`);
+      var dN = document.getElementById(`calc-dfl-num`);
+      var c = document.getElementById(`calc-climate`);
+      if (u) u.value = appState.planner.unit;
+      if (aS) aS.value = appState.planner.area;
+      if (aN) aN.value = appState.planner.area;
+      if (s) s.value = appState.planner.system;
+      if (dS) dS.value = appState.planner.dfls;
+      if (dN) dN.value = appState.planner.dfls;
+      if (c) c.value = appState.planner.climate;
+    }
+
+    function onAreaSlider(val) {
+      var num = Math.max(0.25, parseFloat(val) || 1);
+      appState.planner.area = num;
+      var numEl = document.getElementById(`calc-area-num`);
+      if (numEl) numEl.value = num;
+      updatePlannerOutputs();
+      saveState();
+    }
+
+    function onAreaNumber(val) {
+      var num = Math.max(0.25, parseFloat(val) || 1);
+      appState.planner.area = num;
+      var slEl = document.getElementById(`calc-area-slider`);
+      if (slEl) slEl.value = Math.min(10, num);
+      updatePlannerOutputs();
+      saveState();
+    }
+
+    function onDflSlider(val) {
+      var num = Math.max(10, parseInt(val, 10) || 100);
+      appState.planner.dfls = num;
+      var numEl = document.getElementById(`calc-dfl-num`);
+      if (numEl) numEl.value = num;
+      updatePlannerOutputs();
+      saveState();
+    }
+
+    function onDflNumber(val) {
+      var num = Math.max(10, parseInt(val, 10) || 100);
+      appState.planner.dfls = num;
+      var slEl = document.getElementById(`calc-dfl-slider`);
+      if (slEl) slEl.value = Math.min(1000, num);
+      updatePlannerOutputs();
+      saveState();
+    }
+
+    function onPlannerChange() {
+      var u = document.getElementById(`calc-unit`);
+      var s = document.getElementById(`calc-system`);
+      var c = document.getElementById(`calc-climate`);
+      if (u) appState.planner.unit = u.value;
+      if (s) appState.planner.system = s.value;
+      if (c) appState.planner.climate = c.value;
+      updatePlannerOutputs();
+      saveState();
+    }
+
+    function resetPlanner(btn) {
+      var p = getPack(appState.lang);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        setText(`ui-btn-reset`, p.btnResetConfirm);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      setText(`ui-btn-reset`, p.btnReset);
+      appState.planner = { unit: `acre`, area: 1, system: `paired`, dfls: 100, climate: `dry` };
+      appState.checked = {};
+      syncPlannerInputsToDOM();
+      updatePlannerOutputs();
+      renderChecklist();
+      setText(`planner-feedback`, `ಮೂಲ ಮೌಲ್ಯಗಳಿಗೆ ಮರುಹೊಂದಿಸಲಾಗಿದೆ.`);
+      saveState();
+    }
+
+    function exportPlanCsv() {
+      var p = appState.planner;
+      var leaf = document.getElementById(`out-leaf`) ? document.getElementById(`out-leaf`).textContent : ``;
+      var bed = document.getElementById(`out-bed`) ? document.getElementById(`out-bed`).textContent : ``;
+      var mount = document.getElementById(`out-mountages`) ? document.getElementById(`out-mountages`).textContent : ``;
+      var npk = document.getElementById(`out-npk`) ? document.getElementById(`out-npk`).textContent : ``;
+      var csv = [
+        `Parameter,Value`,
+        `Language,` + appState.lang,
+        `Garden Area,` + p.area + ` ` + p.unit,
+        `System,` + p.system,
+        `Target DFLs,` + p.dfls,
+        `Climate,` + p.climate,
+        `Leaf Required,` + leaf,
+        `Rearing Bed Area,` + bed,
+        `Mountages,` + mount,
+        `Annual NPK,` + npk
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `sericulture_plan.csv`
+        });
+        setText(`planner-feedback`, `CSV ಯೋಜನೆ ಡೌನ್‌ಲೋಡ್ ಪ್ರಾರಂಭವಾಗಿದೆ.`);
+      } else {
+        setText(`planner-feedback`, `ಯೋಜನೆ ಸಿದ್ಧವಾಗಿದೆ: ` + leaf + ` ಸೊಪ್ಪು, ` + bed + ` ವಿಸ್ತೀರ್ಣ.`);
+      }
+    }
+
+    function renderChecklist() {
+      var grid = document.getElementById(`checklist-grid`);
+      if (!grid) return;
+      grid.innerHTML = ``;
+      var doneCount = 0;
+      for (var i = 0; i < CHECKLIST_ITEMS.length; i++) {
+        var key = `chk_` + i;
+        var isDone = Boolean(appState.checked[key]);
+        if (isDone) doneCount++;
+
+        var label = document.createElement(`label`);
+        label.className = `check-item` + (isDone ? ` is-done` : ``);
+
+        var cb = document.createElement(`input`);
+        cb.type = `checkbox`;
+        cb.checked = isDone;
+        cb.onchange = (function(k) {
+          return function(ev) {
+            appState.checked[k] = ev.target.checked;
+            renderChecklist();
+            saveState();
+          };
+        })(key);
+
+        var span = document.createElement(`span`);
+        span.textContent = CHECKLIST_ITEMS[i];
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        grid.appendChild(label);
+      }
+      setText(`check-progress-badge`, doneCount + ` / ` + CHECKLIST_ITEMS.length + ` ಪೂರ್ಣಗೊಂಡಿದೆ`);
+    }
+
+    /* ============================================================
+       6. CHART.JS NPK COMPARISON CHART
+       ============================================================ */
+    function renderNpkChart() {
+      var canvas = document.getElementById(`npkChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      var styles = getComputedStyle(document.documentElement);
+      var cN = styles.getPropertyValue(`--data-1`).trim();
+      var cP = styles.getPropertyValue(`--data-2`).trim();
+      var cK = styles.getPropertyValue(`--data-4`).trim();
+      var gridC = styles.getPropertyValue(`--outline-variant`).trim();
+      var inkC = styles.getPropertyValue(`--on-surface`).trim();
+
+      if (npkChartInstance) {
+        npkChartInstance.destroy();
+      }
+
+      npkChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [
+            `ನೀರಾವರಿ ಸಾಲು`,
+            `V1 / S36 (2ನೇ ವರ್ಷ+)`,
+            `ಕ್ಷಾರೀಯ ಮಣ್ಣು`,
+            `ಚಾಕಿ ತೋಟ`,
+            `ಮಳೆಯಾಶ್ರಿತ`
+          ],
+          datasets: [
+            { label: `ಸಾರಜನಕ (N kg/ha)`, data: [300, 350, 350, 236, 100], backgroundColor: cN, borderRadius: 6 },
+            { label: `ರಂಜಕ (P kg/ha)`, data: [120, 140, 150, 180, 50], backgroundColor: cP, borderRadius: 6 },
+            { label: `ಪೊಟ್ಯಾಷ್ (K kg/ha)`, data: [120, 140, 150, 112, 50], backgroundColor: cK, borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `top`,
+              labels: { color: inkC, boxWidth: 14 }
+            }
+          },
+          scales: {
+            x: {
+              ticks: { color: inkC },
+              grid: { display: false }
+            },
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: `kg / hectare / year`, color: inkC },
+              ticks: { color: inkC },
+              grid: { color: gridC }
+            }
+          }
+        }
+      });
+    }
+
+    /* ============================================================
+       7. INITIALIZATION
+       ============================================================ */
+    async function initApp() {
+      await loadState();
+      populateLanguageSelector();
+      applyTranslations();
+      setRegionFilter(appState.region);
+      renderCycleStrip();
+      setClimateBlueprint(appState.climateBp);
+      filterDiagnostics(appState.diagFilter);
+      syncPlannerInputsToDOM();
+      updatePlannerOutputs();
+      renderChecklist();
+      renderNpkChart();
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
